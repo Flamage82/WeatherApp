@@ -24,6 +24,8 @@
   `NODE_USE_ENV_PROXY=1 npx vite` with `RADAR_API_ORIGIN` set. In cloud sessions the `weatherapp` environment
   sets `RADAR_API_ORIGIN` and allows that host plus `tiles.openfreemap.org` (the base map).
   `NODE_USE_ENV_PROXY=1` makes Node's fetch use the session's HTTPS proxy; without it nothing resolves.
+- Replay a past storm as if live: dev-only `?now=YYYYMMDDHHMM` (UTC) pins the app's clock and hides later
+  frames (`src/radar/pinnedNow.ts`). Useful when the current weather is dry.
 - Playwright: launch Chromium with `proxy: { server: process.env.HTTPS_PROXY, bypass: "localhost" }` so the
   map tiles load.
 - Worker ingest can't be tested from a cloud session: FTP to BOM can't get through the HTTPS proxy. Use the
