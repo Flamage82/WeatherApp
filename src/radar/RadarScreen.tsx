@@ -59,7 +59,10 @@ const EXTEND_MARGIN_MS = 20 * 60_000;
 const EXTEND_STEP_MS = 60 * 60_000;
 /** `ensureAround` is throttled to this while the playhead moves. */
 const ENSURE_THROTTLE_MS = 500;
-/** A playhead this close to "now" (either side) is live: it follows the device clock (spec §6.4). */
+/**
+ * A playhead this close to "now" (either side) is live: it follows the device clock (spec §6.4). Not while the
+ * user drives the tape: a slow drag would be pulled back to now at every move. It snaps on release instead.
+ */
 const LIVE_MS = 30_000;
 
 // Spec §7.1: dark by default; light only when the system explicitly asks for it.
@@ -313,7 +316,7 @@ export function RadarScreen() {
   const applyTime = useCallback((v: number) => {
     const store = storeRef.current, view = viewRef.current;
     if (!store || !view) return;
-    const live = Math.abs(v - liveNow(store)) <= LIVE_MS;
+    const live = !manual.current.tape && Math.abs(v - liveNow(store)) <= LIVE_MS;
     view.setTime(live ? null : v);
     if (live) {
       // Live: the decode window must follow new frames, so unpin the focus (never throttled).
@@ -354,6 +357,12 @@ export function RadarScreen() {
     }
     play.current = { ...play.current, speed: s, lastSpeed: s !== 0 ? s : p.lastSpeed };
     setSpeedUi(s);
+  };
+  // The tape let go (a drag, fling or wheel ended): a playhead left near now snaps to live.
+  const onTapeGesture = (active: boolean) => {
+    manual.current.tape = active;
+    const view = viewRef.current;
+    if (!active && view && !view.isLive()) applyTime(view.time());
   };
   const togglePlay = () => setSpeed(play.current.speed === 0 ? play.current.lastSpeed : 0);
 
@@ -450,7 +459,7 @@ export function RadarScreen() {
             >
               <Tape
                 store={store} t={ui.t} now={now} spanMs={spanMs} onScrub={onScrub} onSpanChange={setSpanMs}
-                onGesture={(a) => { manual.current.tape = a; }}
+                onGesture={onTapeGesture}
               />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center" }}>

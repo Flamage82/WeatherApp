@@ -19,6 +19,8 @@ const VELOCITY_WINDOW_MS = 80;
 const DOUBLE_TAP_MS = 300;
 /** A press that moves less than this is a tap. */
 const TAP_SLOP_PX = 8;
+/** Wheel scrolling counts as one gesture until it pauses this long. */
+const WHEEL_IDLE_MS = 200;
 /** A fling stops once it moves less than this per frame. */
 const FLING_STOP_PX = 0.5;
 const FRAME_MS = 1000 / 60;
@@ -65,7 +67,7 @@ type Props = {
   /** Called with the new playhead time, already clamped to the loaded start .. the nowcast's end. */
   onScrub(tMs: number): void;
   onSpanChange(spanMs: number): void;
-  /** True while the user drives the tape: a pointer is down, or a fling is coasting. */
+  /** True while the user drives the tape: a pointer is down, a fling is coasting, or the wheel is turning. */
   onGesture?(active: boolean): void;
 };
 
@@ -249,6 +251,8 @@ export function Tape({ store, t, now, spanMs, onScrub, onSpanChange, onGesture }
     let press: { x: number; at: number; moved: boolean } | null = null;
     let lastTap = -Infinity;
     let fling = 0;
+    let wheelTimer: ReturnType<typeof setTimeout> | undefined;
+    let wheeling = false;
 
     const scrubTo = (target: number): number => {
       const { start, end } = store.loadedWindow();
@@ -266,7 +270,7 @@ export function Tape({ store, t, now, spanMs, onScrub, onSpanChange, onGesture }
     };
     let active = false;
     const syncActive = () => {
-      const a = pointers.size > 0 || fling !== 0;
+      const a = pointers.size > 0 || fling !== 0 || wheeling;
       if (a !== active) props.current.onGesture?.((active = a));
     };
     const stopFling = () => {
@@ -363,6 +367,13 @@ export function Tape({ store, t, now, spanMs, onScrub, onSpanChange, onGesture }
     const onWheel = (e: WheelEvent) => {
       e.preventDefault(); // no page zoom (Ctrl) or scroll
       stopFling();
+      wheeling = true;
+      syncActive();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => {
+        wheeling = false;
+        syncActive();
+      }, WHEEL_IDLE_MS);
       const unit = e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : e.deltaMode === WheelEvent.DOM_DELTA_PAGE ? canvas.clientWidth : 1;
       if (e.ctrlKey || e.metaKey) {
         setSpan(zoomSpan(spanRef.current, Math.exp((-e.deltaY * unit) / 300)));
@@ -381,6 +392,7 @@ export function Tape({ store, t, now, spanMs, onScrub, onSpanChange, onGesture }
     return () => {
       store.removeEventListener("change", onChange);
       long.cancel();
+      clearTimeout(wheelTimer);
       ro.disconnect();
       cancelAnimationFrame(raf);
       stopFling();
