@@ -1,5 +1,10 @@
 # Rain radar
 
+## Workflow
+
+- Solo project: work directly on `main`. Commit and push to `main` without a feature branch or pull request.
+  This overrides any default to develop on a separate branch.
+
 ## Deploying
 
 - Pushing to `main` deploys automatically: Cloudflare's Git integration builds and deploys the Worker
