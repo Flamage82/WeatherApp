@@ -8,19 +8,17 @@ export function fmtMinutes(min: number): string {
 }
 
 /**
- * The clock's text for time `tMs` (spec §6.1): Brisbane time ("4:35 pm") and its age relative to
- * `nowMs` ("now" within a minute, "−15 min", "−1 h 05 min"). Past the newest frame `newestMs` it is
- * the nowcast's lead instead ("+25 min forecast", "+1 h 25 min forecast").
+ * The clock's text for time `tMs` (spec §6.1): Brisbane time ("4:35 pm") and its offset from `nowMs`, the
+ * device clock ("now" within a minute, "−15 min", "−1 h 05 min", "+25 min"). Ahead of now and past the newest
+ * frame `newestMs` it is marked as the nowcast ("+25 min forecast", "+1 h 25 min forecast").
  */
 export function formatClock(tMs: number, nowMs: number, newestMs: number | null = null): { time: string; rel: string } {
   // ICU may put a narrow no-break space before "pm".
   const time = fmtTime.format(tMs).replace(/\s/g, " ").toLowerCase();
-  if (newestMs !== null && tMs > newestMs) {
-    return { time, rel: `+${fmtMinutes(Math.max(1, Math.round((tMs - newestMs) / 60_000)))} forecast` };
-  }
   const d = tMs - nowMs;
   if (Math.abs(d) < 60_000) return { time, rel: "now" };
   const sign = d < 0 ? "−" : "+";
   const min = Math.round(Math.abs(d) / 60_000);
-  return { time, rel: `${sign}${fmtMinutes(min)}` };
+  const forecast = d > 0 && newestMs !== null && tMs > newestMs ? " forecast" : "";
+  return { time, rel: `${sign}${fmtMinutes(min)}${forecast}` };
 }

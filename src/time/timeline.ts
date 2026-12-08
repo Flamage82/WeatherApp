@@ -5,6 +5,11 @@ export const SPEED_SCALE = 600;
 
 /** Largest real-time step accepted by stepPlayback, so a stalled tab cannot jump. */
 const MAX_DT_MS = 100;
+/**
+ * A playhead this close to "now" is at now. "Now" is the device clock, so it moves on between the press of
+ * Play and the first step: without this band, Play at now would read as a crossing and stop at once.
+ */
+export const NOW_BAND_MS = 1_000;
 
 export type PlayState = {
   t: number;
@@ -48,14 +53,24 @@ export function locate(
 export const isFlowGap = (gapMs: number): boolean => gapMs > MAX_FLOW_GAP_MS;
 
 /**
+ * "Now" on the timeline: the device clock `clockMs`, kept inside `start`..`end` (the loaded start to the end of
+ * the nowcast), so a clock far ahead of the newest frame rests at the nowcast's end, and one behind the
+ * loaded start (a wrong device clock) at the start.
+ */
+export function liveTime(clockMs: number, bounds: { start: number; end: number }): number {
+  return Math.min(Math.max(clockMs, bounds.start), bounds.end);
+}
+
+/**
  * Advances playback by `dtMs` of real time. `bounds`: `start`..`end` is where the playhead may go
- * (the loaded start to the end of the nowcast) and `now` is the newest frame.
+ * (the loaded start to the end of the nowcast) and `now` is the device clock (`liveTime`).
  *
  * - speed 0 returns the state unchanged.
  * - A `t` outside the bounds is clamped into them first.
  * - Reaching `start` or `end` in the direction of travel stops there (speed 0, lastSpeed kept). No loop.
- * - Crossing `now` (from either side) stops exactly at `now`, unless `manual` (the user is dragging
- *   the tape or holding the lever). Starting at `now` is not a crossing, so Play at `now` runs on.
+ * - Reaching `now` (within NOW_BAND_MS) from either side stops exactly at `now`, unless `manual` (the user
+ *   is dragging the tape or holding the lever). Starting at `now` (inside the band) is not a crossing, so
+ *   Play at `now` runs on.
  */
 export function stepPlayback(
   s: PlayState,
@@ -71,9 +86,8 @@ export function stepPlayback(
   const next = t + dir * dt * SPEED_SCALE * Math.abs(s.speed);
   const stop = (at: number): PlayState => ({ ...s, t: at, speed: 0 });
 
-  if (!manual && (dir > 0 ? t < bounds.now && next >= bounds.now : t > bounds.now && next <= bounds.now)) {
-    return stop(bounds.now);
-  }
+  const lo = bounds.now - NOW_BAND_MS, hi = bounds.now + NOW_BAND_MS;
+  if (!manual && (dir > 0 ? t < lo && next >= lo : t > hi && next <= hi)) return stop(bounds.now);
   if (dir > 0 ? next >= bounds.end : next <= bounds.start) return stop(dir > 0 ? bounds.end : bounds.start);
   return { ...s, t: next };
 }

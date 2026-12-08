@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_FLOW_GAP_MS, NOWCAST_MAX_MS } from "../../shared/config";
-import { isFlowGap, locate, stepPlayback, SPEED_SCALE, type PlayState } from "./timeline";
+import { isFlowGap, liveTime, locate, NOW_BAND_MS, stepPlayback, SPEED_SCALE, type PlayState } from "./timeline";
 
 const F = [0, 300_000, 600_000, 2_400_000]; // last gap is 30 min
 const NOW = 7.2e6;
@@ -46,6 +46,14 @@ describe("isFlowGap", () => {
   });
 });
 
+describe("liveTime", () => {
+  it("is the device clock, kept inside the playable range", () => {
+    expect(liveTime(NOW + 5 * 60_000, WIN)).toBe(NOW + 5 * 60_000);
+    expect(liveTime(WIN.end + 1, WIN)).toBe(WIN.end);
+    expect(liveTime(-1, WIN)).toBe(WIN.start);
+  });
+});
+
 describe("stepPlayback", () => {
   it("advances 1x for 100 ms by 60 000 radar-ms", () => {
     expect(stepPlayback(play({}), 100, WIN).t).toBe(60_000);
@@ -71,6 +79,16 @@ describe("stepPlayback", () => {
   });
   it("starting at now plays on into the nowcast", () => {
     expect(stepPlayback(play({ t: NOW }), 100, WIN)).toMatchObject({ t: NOW + 60_000, speed: 1 });
+  });
+  it("starting just behind a now that has moved on (the device clock) still plays on, either way", () => {
+    const t = NOW - 40;
+    expect(stepPlayback(play({ t }), 100, WIN)).toMatchObject({ t: t + 60_000, speed: 1 });
+    expect(stepPlayback(play({ t, speed: -1, lastSpeed: -1 }), 100, WIN)).toMatchObject({ t: t - 60_000, speed: -1 });
+  });
+  it("a slow approach that lands inside the band around now stops at now, not past it", () => {
+    // 0.01x: 600 radar-ms per 100 ms step, so one step lands 300 ms short of now.
+    const s = stepPlayback(play({ t: NOW - NOW_BAND_MS - 100, speed: 0.01, lastSpeed: 0.01 }), 100, WIN);
+    expect(s).toEqual({ t: NOW, speed: 0, lastSpeed: 0.01 });
   });
   it("stops at the nowcast end and at the start, keeping lastSpeed; no loop", () => {
     const end = run(play({ t: NOW, speed: 4, lastSpeed: 4 }), 100, 100);

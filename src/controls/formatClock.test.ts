@@ -14,10 +14,19 @@ describe("formatClock", () => {
     expect(formatClock(now - 65 * 60_000, now).rel).toBe("−1 h 05 min");
   });
 
-  it("reads a forecast lead past an hour as hours and minutes", () => {
+  it("counts a forecast lead from now (the device clock), not the newest frame; past an hour as hours and minutes", () => {
     const newest = now - 10 * 60_000;
-    expect(formatClock(newest + 85 * 60_000, now, newest).rel).toBe("+1 h 25 min forecast");
-    expect(formatClock(newest + 25 * 60_000, now, newest).rel).toBe("+25 min forecast");
+    expect(formatClock(now + 85 * 60_000, now, newest).rel).toBe("+1 h 25 min forecast");
+    expect(formatClock(now + 25 * 60_000, now, newest).rel).toBe("+25 min forecast");
+  });
+
+  it("is plain \"now\" at now, though that is past the newest frame", () => {
+    expect(formatClock(now, now, now - 6 * 60_000).rel).toBe("now");
+  });
+
+  it("is an age, not a forecast, behind now; ahead of now but not past the newest frame, no forecast mark", () => {
+    expect(formatClock(now - 3 * 60_000, now, now - 6 * 60_000).rel).toBe("−3 min");
+    expect(formatClock(now + 3 * 60_000, now, now + 5 * 60_000).rel).toBe("+3 min");
   });
 });
 

@@ -23,7 +23,9 @@ export function pairFresh(returned: boolean, kept: { fromMs: number; toMs: numbe
  *   fallback where nothing fresh covers a spot, so scrubbing into undecoded frames never blanks the map.
  * - Needed ranges: on `moveend` and on store changes, `neededRanges` for the view tells the store which
  *   ranges to load in full. Zooming only changes that set; nothing switches or fades.
- * - `t === null` means live: the tape product's newest frame. A `t` past it draws the store's nowcast.
+ * - `t === null` means live: "now", the device clock (`liveTime`), which runs on by itself, so the owner
+ *   redraws (`setTime(null)`) as it passes. A `t` past the tape product's newest frame draws the store's
+ *   nowcast, so live is usually a nowcast a few minutes ahead of the newest frame.
  */
 export class RadarView {
   private radarLayer: RadarLayer | null = null;
@@ -36,6 +38,8 @@ export class RadarView {
     private readonly store: FrameStore,
     /** Adds a layer at the right place in the style (under the labels). */
     private readonly addLayer: (l: RadarLayer) => void,
+    /** "Now" on the timeline: the time drawn while live. */
+    private readonly liveTime: () => number,
   ) {}
 
   /** The layer that belongs on the map (re-added after a style change). */
@@ -45,7 +49,7 @@ export class RadarView {
 
   /** The time being drawn. */
   time(): number {
-    return this.t ?? this.store.loadedWindow().end;
+    return this.t ?? this.liveTime();
   }
 
   isLive(): boolean {

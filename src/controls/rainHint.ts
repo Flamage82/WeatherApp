@@ -13,8 +13,8 @@ const mins5 = (ms: number) => fmtMinutes(Math.max(5, Math.round(ms / 300_000) * 
 
 /**
  * The "rain here" line under the clock, from the nowcast at the location: `levels[k]` is the level at
- * newest + k * stepMs (k = 0 is the newest frame), NaN where unknown.
- *  - raining at the newest frame: "Raining now · moderate", plus " · until ~20 min" if it stops;
+ * now + k * stepMs (k = 0 is now), NaN where unknown.
+ *  - raining now: "Raining now · moderate", plus " · until ~20 min" if it stops;
  *  - else the first rain: "Rain in ~25 min · heavy" (the word from the peak from then on);
  *  - else null.
  */
@@ -35,4 +35,13 @@ export function rainHint(levels: ArrayLike<number>, stepMs: number): string | nu
   let peak = 0;
   for (let j = k; j < n; j++) if (levels[j]! > peak) peak = levels[j]!;
   return `Rain in ~${mins5(k * stepMs)} · ${intensityWord(peak)}`;
+}
+
+/**
+ * `rainHint` for a nowcast that starts at the newest frame `fromMs` (`levels[k]` at fromMs + k * stepMs), read
+ * from `nowMs`, the device clock: the steps before now are dropped. Null once now is past the nowcast.
+ */
+export function rainHintAt(levels: Float32Array, fromMs: number, nowMs: number, stepMs: number): string | null {
+  const k0 = Math.max(0, Math.round((nowMs - fromMs) / stepMs));
+  return rainHint(levels.subarray(k0), stepMs);
 }

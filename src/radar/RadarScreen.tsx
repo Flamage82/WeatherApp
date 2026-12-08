@@ -12,7 +12,7 @@ import { stepDetent } from "../controls/leverMath";
 import { MapButton } from "../controls/MapButton";
 import { PlayButton } from "../controls/PlayButton";
 import { RadarSwitch } from "../controls/RadarSwitch";
-import { rainHint } from "../controls/rainHint";
+import { rainHintAt } from "../controls/rainHint";
 import { SearchBox } from "../controls/SearchBox";
 import { SpeedLever } from "../controls/SpeedLever";
 import { StatusBar } from "../controls/StatusBar";
@@ -30,9 +30,9 @@ import { nowcastDeformation } from "../motion/advect";
 import { runParity } from "../render/parity";
 import type { RadarLayer } from "../render/radarLayer";
 import { Tape } from "../tape/Tape";
-import { buildHomeForecast } from "../tape/homeSeries";
+import { buildHomeForecast, type HomeForecast } from "../tape/homeSeries";
 import { DEFAULT_SPAN_MS, SERIES_STEP_MS } from "../tape/tapeMath";
-import { stepPlayback, type PlayState } from "../time/timeline";
+import { liveTime, stepPlayback, type PlayState } from "../time/timeline";
 import { pinApiTo, pinnedNowFromSearch } from "./pinnedNow";
 import { RadarView } from "./radarView";
 
@@ -40,8 +40,11 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 const STYLE_LIGHT = "https://tiles.openfreemap.org/styles/positron";
 const STYLE_DARK = "https://tiles.openfreemap.org/styles/dark";
-/** The clock's "−N min" and the status bar's "updated N min ago" are refreshed this often. */
-const NOW_TICK_MS = 10_000;
+/**
+ * "Now" is the device clock, so it is re-read this often: the clock's "−N min", the status bar's "updated N min
+ * ago", the rain hint and, while live, the map and the tape, which scroll slowly with it.
+ */
+const NOW_TICK_MS = 1_000;
 // Dev only: `?now=YYYYMMDDHHMM` (UTC) replays a past storm with the clock pinned to that instant.
 const PINNED_NOW = import.meta.env.DEV ? pinnedNowFromSearch(location.search) : null;
 const clockNow = PINNED_NOW === null ? Date.now : () => PINNED_NOW;
@@ -56,7 +59,7 @@ const EXTEND_MARGIN_MS = 20 * 60_000;
 const EXTEND_STEP_MS = 60 * 60_000;
 /** `ensureAround` is throttled to this while the playhead moves. */
 const ENSURE_THROTTLE_MS = 500;
-/** A playhead this close to the newest frame (either side) is live: it follows new frames (spec §6.4). */
+/** A playhead this close to "now" (either side) is live: it follows the device clock (spec §6.4). */
 const LIVE_MS = 30_000;
 
 // Spec §7.1: dark by default; light only when the system explicitly asks for it.
@@ -90,9 +93,15 @@ type Ui = {
   /** The radar in use isn't the preferred one. */
   fallback: boolean;
   newestMs: number | null;
-  /** The "rain here" line from the nowcast (`rainHint`). */
-  hint: string | null;
+  /** The nowcast at the location, for the "rain here" line (read at now, `rainHintAt`). */
+  forecast: HomeForecast | null;
 };
+
+/** "Now" on the timeline: the device clock, kept inside the loaded start .. the nowcast's end (`liveTime`). */
+function liveNow(store: FrameStore): number {
+  const w = store.loadedWindow();
+  return liveTime(clockNow(), { start: w.start, end: w.end + NOWCAST_MAX_MS });
+}
 
 /** Keeps stamps known back past the tape's visible left edge, so it can keep scrolling (no 24 h limit). */
 function keepStampsBack(store: FrameStore, t: number, spanMs: number) {
@@ -138,9 +147,22 @@ export function RadarScreen() {
   const [speed, setSpeedUi] = useState(0);
   const [now, setNow] = useState(clockNow);
 
+  // Re-read the clock. A live view is redrawn at the new now; on coming back to the app, at once.
   useEffect(() => {
-    const id = setInterval(() => setNow(clockNow()), NOW_TICK_MS);
-    return () => clearInterval(id);
+    const tick = () => {
+      if (document.visibilityState === "hidden") return;
+      setNow(clockNow());
+      const view = viewRef.current;
+      if (!view?.isLive()) return;
+      view.setTime(null);
+      setUi((u) => (u ? { ...u, t: view.time() } : u));
+    };
+    const id = setInterval(tick, NOW_TICK_MS);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, []);
 
   useEffect(() => {
@@ -168,15 +190,15 @@ export function RadarScreen() {
       now: clockNow,
       location: { point: initial.location, override: initial.location.radarOverride },
     });
-    const view = new RadarView(map, store, (l) => addRadarLayer(map, l));
+    const view = new RadarView(map, store, (l) => addRadarLayer(map, l), () => liveNow(store));
     storeRef.current = store;
     viewRef.current = view;
     setStore(store);
 
     function publish() {
       // The nowcast at the location from the newest frame, whatever the playhead. A nowcast not ready yet
-      // (a new frame whose flow is still computing) keeps the last line, unless the location or tape product
-      // moved: the old line is about somewhere else.
+      // (a new frame whose flow is still computing) keeps the last one, unless the location or tape product
+      // moved: the old one is about somewhere else.
       const fc = buildHomeForecast(store, store.tapeProducts(), store.location);
       const key = `${store.location.lat},${store.location.lon},${store.tapeProduct}`;
       const same = key === hintKey;
@@ -184,20 +206,16 @@ export function RadarScreen() {
       setUi((u) => ({
         t: view.time(), live: view.isLive(), radar: store.radar, status: store.status, fallback: store.fallback,
         newestMs: store.newestMs,
-        hint: fc ? rainHint(fc.values, SERIES_STEP_MS) : same ? (u?.hint ?? null) : null,
+        forecast: fc ?? (same ? (u?.forecast ?? null) : null),
       }));
     }
     let hintKey = "";
-    // While playing, a playhead at the newest frame follows new frames (paused, a live view follows by
-    // itself). One inside the nowcast keeps its time, clamped to the nowcast's end.
-    let newest = store.loadedWindow().end;
+    // New frames: a live view stays at now by itself (now is the clock, not the newest frame). A playhead
+    // elsewhere keeps its time, clamped to the nowcast's end.
     const onChange = () => {
       const end = store.loadedWindow().end;
-      const p = play.current;
-      if (end > newest && p.speed !== 0 && Math.abs(p.t - newest) <= LIVE_MS) play.current = { ...p, t: end };
       if (play.current.t > end + NOWCAST_MAX_MS) play.current = { ...play.current, t: end + NOWCAST_MAX_MS };
       if (!view.isLive() && view.time() > end + NOWCAST_MAX_MS) view.setTime(end + NOWCAST_MAX_MS);
-      newest = end;
       view.onStoreChange();
       publish();
     };
@@ -295,8 +313,7 @@ export function RadarScreen() {
   const applyTime = useCallback((v: number) => {
     const store = storeRef.current, view = viewRef.current;
     if (!store || !view) return;
-    const w = store.loadedWindow();
-    const live = Math.abs(v - w.end) <= LIVE_MS;
+    const live = Math.abs(v - liveNow(store)) <= LIVE_MS;
     view.setTime(live ? null : v);
     if (live) {
       // Live: the decode window must follow new frames, so unpin the focus (never throttled).
@@ -330,10 +347,10 @@ export function RadarScreen() {
     if (!view || !store) return;
     const p = play.current;
     if (p.speed === 0 && s !== 0) {
-      // Play pressed: start from the playhead; at live, exactly at the newest frame, so that playing
-      // forward runs on into the nowcast instead of stopping at once.
-      const end = store.loadedWindow().end, t = view.time();
-      play.current = { ...p, t: Math.abs(t - end) <= LIVE_MS ? end : t };
+      // Play pressed: start from the playhead; at live, exactly at now, so that playing on
+      // (either way) leaves now instead of stopping at once.
+      const now = liveNow(store), t = view.time();
+      play.current = { ...p, t: Math.abs(t - now) <= LIVE_MS ? now : t };
     }
     play.current = { ...play.current, speed: s, lastSpeed: s !== 0 ? s : p.lastSpeed };
     setSpeedUi(s);
@@ -350,7 +367,7 @@ export function RadarScreen() {
       const store = storeRef.current;
       if (!store) return;
       const w = store.loadedWindow(), m = manual.current;
-      play.current = stepPlayback(play.current, dt, { start: w.start, end: w.end + NOWCAST_MAX_MS, now: w.end }, m.tape || m.lever);
+      play.current = stepPlayback(play.current, dt, { start: w.start, end: w.end + NOWCAST_MAX_MS, now: liveNow(store) }, m.tape || m.lever);
       applyTime(play.current.t);
       if (play.current.speed === 0) setSpeedUi(0); // stopped at an end, or at now
       else raf = requestAnimationFrame(tick);
@@ -370,12 +387,14 @@ export function RadarScreen() {
     stepSpeed: (dir) => setSpeed(stepDetent(play.current.speed, dir)),
   });
   // Trailing ensureAround once the playhead rests, so the final position is loaded
-  // (null when it rests at live, so the window keeps following the newest frame).
+  // (null when it rests at live, so the window keeps following the newest frame; a live `t` moves with the
+  // clock, so it is left out of the deps).
+  const restAt = ui?.live ? null : ui?.t;
   useEffect(() => {
-    if (!ui) return;
-    const id = setTimeout(() => storeRef.current?.ensureAround(ui.live ? null : ui.t), ENSURE_THROTTLE_MS);
+    if (restAt === undefined) return; // nothing published yet
+    const id = setTimeout(() => storeRef.current?.ensureAround(restAt), ENSURE_THROTTLE_MS);
     return () => clearTimeout(id);
-  }, [ui?.t, ui?.live]);
+  }, [restAt]);
 
   return (
     <div style={{ position: "fixed", inset: 0 }}>
@@ -398,7 +417,12 @@ export function RadarScreen() {
       </div>
       {searching && <SearchBox near={location} onPick={pickPlace} onClose={() => setSearching(false)} />}
       <Toast message={toast} />
-      {store && ui && <Clock t={ui.t} now={now} newestMs={store.loadedWindow().end} hint={ui.hint} />}
+      {store && ui && (
+        <Clock
+          t={ui.t} now={now} newestMs={store.loadedWindow().end}
+          hint={ui.forecast && rainHintAt(ui.forecast.values, ui.forecast.fromMs, now, SERIES_STEP_MS)}
+        />
+      )}
       {/* The lever, centred in the space between the clock and the controls (at most 240 px tall). */}
       <div
         style={{
@@ -425,7 +449,7 @@ export function RadarScreen() {
               }}
             >
               <Tape
-                store={store} t={ui.t} spanMs={spanMs} onScrub={onScrub} onSpanChange={setSpanMs}
+                store={store} t={ui.t} now={now} spanMs={spanMs} onScrub={onScrub} onSpanChange={setSpanMs}
                 onGesture={(a) => { manual.current.tape = a; }}
               />
             </div>

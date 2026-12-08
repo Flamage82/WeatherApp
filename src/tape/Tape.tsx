@@ -59,6 +59,8 @@ type Props = {
   store: FrameStore;
   /** Playhead time (ms), drawn at the centre. */
   t: number;
+  /** "Now" (the device clock, `liveTime`), marked with a line. */
+  now: number;
   spanMs: number;
   /** Called with the new playhead time, already clamped to the loaded start .. the nowcast's end. */
   onScrub(tMs: number): void;
@@ -74,17 +76,19 @@ type Props = {
  * map shows, read at the store's location: up to 3 h of span the interpolated 30 s series from the decoded
  * pairs (`buildHomeSeries`), above that one level per frame that the phone samples itself from the
  * (cached) frame PNGs (`LongSeries`). Where there's no value yet the tape shows a faint hatch, drifting
- * while long-span frames are still loading. Past the newest frame ("now") comes the nowcast, up to
+ * while long-span frames are still loading. Past the newest frame comes the nowcast, up to
  * NOWCAST_MAX_MS: a tinted section whose graph is the client nowcast at the location (`buildHomeForecast`,
- * at any span), drawn at full opacity like the map. Beyond that the tape is shaded.
+ * at any span), drawn at full opacity like the map. Beyond that the tape is shaded. A line marks "now", the
+ * device clock, which is usually a few minutes into the nowcast (BOM publishes each frame minutes late).
  */
-export function Tape({ store, t, spanMs, onScrub, onSpanChange, onGesture }: Props) {
+export function Tape({ store, t, now, spanMs, onScrub, onSpanChange, onGesture }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const props = useRef({ onScrub, onSpanChange, onGesture });
   props.current = { onScrub, onSpanChange, onGesture };
   // The tape's own view of time and span: updated at once by gestures, re-synced from props on render.
   const tRef = useRef(t);
   const spanRef = useRef(spanMs);
+  const nowRef = useRef(now);
   const requestDraw = useRef(() => {});
 
   useEffect(() => {
@@ -188,15 +192,16 @@ export function Tape({ store, t, spanMs, onScrub, onSpanChange, onGesture }: Pro
       }
       flushHatch(cols);
 
-      // Beyond the nowcast there's no data: shaded. A line at "now".
+      // Beyond the nowcast there's no data: shaded. A line at "now" (the device clock).
       if (fcEnd < to) {
         const x = Math.max(0, xOf(fcEnd));
         ctx.fillStyle = "rgba(0,0,0,0.35)";
         ctx.fillRect(x, 0, w - x, h);
       }
-      if (end >= from && end < to) {
+      const now = nowRef.current;
+      if (now >= from && now < to) {
         ctx.fillStyle = "rgba(255,255,255,0.35)";
-        ctx.fillRect(xOf(end), 0, 1, graphH);
+        ctx.fillRect(xOf(now), 0, 1, graphH);
       }
 
       if (loading) requestDraw.current(); // keep the hatch drifting, and the frames coming, until it's all in
@@ -391,8 +396,9 @@ export function Tape({ store, t, spanMs, onScrub, onSpanChange, onGesture }: Pro
   useEffect(() => {
     tRef.current = t;
     spanRef.current = spanMs;
+    nowRef.current = now;
     requestDraw.current();
-  }, [t, spanMs]);
+  }, [t, spanMs, now]);
 
   return (
     <canvas
