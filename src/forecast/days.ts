@@ -66,6 +66,19 @@ export function paragraphLabel(choice: TownChoice): string | null {
   return km >= 1 ? `${p.name} forecast · ${km} km away` : `${p.name} forecast`;
 }
 
+export type ParagraphBlock = { heading: string; text: string | null; fireDanger: string | null; uv: string | null };
+
+/**
+ * The detail card's block from the paragraph source: its heading with the paragraph, fire danger and UV for
+ * the day. The heading comes with any of them, so fire danger and UV always say which town they're for.
+ * Null when there's no source or it has nothing for the day.
+ */
+export function paragraphBlock(d: TileDay, heading: string | null): ParagraphBlock | null {
+  const p = d.paragraph;
+  if (!heading || !p || !(p.text || p.fireDanger || p.uv)) return null;
+  return { heading, text: p.text || null, fireDanger: p.fireDanger || null, uv: p.uv || null };
+}
+
 /** "issued 3:10 pm" in Brisbane time. */
 export function issuedLabel(issueUtc: string): string {
   const t = new Date(Date.parse(issueUtc) + BRISBANE_MS);

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { detailLines, issuedLabel, longDate, type TileDay } from "./days";
+import { detailLines, issuedLabel, longDate, paragraphBlock, type TileDay } from "./days";
 
 type Props = {
   day: TileDay;
@@ -25,7 +25,7 @@ export const ForecastCard = forwardRef<HTMLDivElement, Props>(function ForecastC
   ref,
 ) {
   const { temps, rain } = detailLines(day);
-  const p = day.paragraph;
+  const block = paragraphBlock(day, paragraphLabel);
   return (
     <div
       ref={ref}
@@ -63,17 +63,17 @@ export const ForecastCard = forwardRef<HTMLDivElement, Props>(function ForecastC
           {rain && <div>{rain}</div>}
         </div>
       )}
-      {p?.text && paragraphLabel && (
+      {block && (
         <>
-          <div style={small}>{paragraphLabel}</div>
-          <div>{p.text}</div>
+          <div style={small}>{block.heading}</div>
+          {block.text && <div>{block.text}</div>}
+          {(block.fireDanger || block.uv) && (
+            <div style={{ marginTop: block.text ? 6 : 0 }}>
+              {block.fireDanger && <div>Fire danger: {block.fireDanger}</div>}
+              {block.uv && <div>UV: {block.uv}</div>}
+            </div>
+          )}
         </>
-      )}
-      {(p?.fireDanger || p?.uv) && (
-        <div style={{ marginTop: 6 }}>
-          {p.fireDanger && <div>Fire danger: {p.fireDanger}</div>}
-          {p.uv && <div>UV: {p.uv}</div>}
-        </div>
       )}
       <div style={small}>BOM · {issuedLabel(issueUtc)}</div>
     </div>

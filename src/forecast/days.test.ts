@@ -7,7 +7,19 @@ import townXml from "../../worker/__fixtures__/forecast/IDQ11296.xml?raw";
 import { emptyForecast } from "../../worker/forecast/merge";
 import { parsePrecis, parseText } from "../../worker/forecast/parse";
 import { chooseTowns, type ForecastTown, type TownChoice } from "./chooseTowns";
-import { brisbaneDate, dayLabel, detailLines, forecastDays, issuedLabel, longDate, paragraphLabel, rainLabel, tempsLabel } from "./days";
+import {
+  brisbaneDate,
+  dayLabel,
+  detailLines,
+  forecastDays,
+  issuedLabel,
+  longDate,
+  paragraphBlock,
+  paragraphLabel,
+  rainLabel,
+  tempsLabel,
+  type TileDay,
+} from "./days";
 
 const towns = townsJson as ForecastTown[];
 const file: ForecastFile = {
@@ -101,6 +113,20 @@ describe("labels", () => {
     expect(detailLines(days[1]!)).toEqual({ temps: "Max 36° · Min 19°", rain: "20% chance" });
     expect(detailLines({ ...days[2]!, min: null, pop: null })).toEqual({ temps: "Max 33°", rain: "Rain 0–1 mm" });
     expect(detailLines({ ...days[2]!, max: null, rainMm: null, pop: null })).toEqual({ temps: "Min 21°", rain: null });
+  });
+
+  it("paragraph block keeps its heading whenever it shows anything", () => {
+    const label = "Ipswich forecast · 27 km away";
+    const at = (paragraph: TileDay["paragraph"]) => ({ ...days[1]!, paragraph });
+    const full = { date: "2026-12-10", text: "Sunny.", fireDanger: "Moderate", uv: "Extreme" };
+    expect(paragraphBlock(at(full), label)).toEqual({ heading: label, text: "Sunny.", fireDanger: "Moderate", uv: "Extreme" });
+    // No paragraph that day, but fire danger: the heading still says whose forecast it is.
+    expect(paragraphBlock(at({ date: "2026-12-10", text: null, fireDanger: "High" }), label)).toEqual({
+      heading: label, text: null, fireDanger: "High", uv: null,
+    });
+    expect(paragraphBlock(at({ date: "2026-12-10", text: null }), label)).toBeNull();
+    expect(paragraphBlock(at(null), label)).toBeNull();
+    expect(paragraphBlock(at(full), null)).toBeNull();
   });
 
   it("issue time in Brisbane time", () => {

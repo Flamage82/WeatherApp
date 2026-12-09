@@ -138,7 +138,7 @@ Mockups: `.superpowers/brainstorm/5357-1796794541/content/forecast-tiles-v2.html
   2. The précis text, bold: "Possible storm."
   3. "Max 33° · Min 21°" and "Rain 0–1 mm · 30% chance". Each part is left out when it's missing.
   4. The paragraph block, headed by its source: **"Ipswich forecast · 25 km away"** (a town; the distance from the location, rounded to the km, left out below 1 km) or **"Southeast Coast district"**. Then the paragraph for that date. If that source has no paragraph for that date (the district only covers 4 days), the block is left out.
-  5. Fire danger and UV from the same source, when present for that date: "Fire danger: No Rating" and "UV: Sun protection 7:20am to 3:50pm, UV Index predicted to reach 12 [Extreme]".
+  5. Fire danger and UV from the same source, when present for that date: "Fire danger: No Rating" and "UV: Sun protection 7:20am to 3:50pm, UV Index predicted to reach 12 [Extreme]". They sit under the block's heading, which shows even when there's no paragraph that date, so they always name their source.
   6. Small print: "BOM · issued 3:10 pm", the précis issue time in Brisbane time.
 - The card can be as tall as it needs to be, up to the space above the bottom strip, and scrolls beyond that.
 
