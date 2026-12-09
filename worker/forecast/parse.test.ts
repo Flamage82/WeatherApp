@@ -1,12 +1,9 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import districtXml from "../__fixtures__/forecast/IDQ10606.xml?raw";
+import amoc from "../__fixtures__/forecast/IDQ11295.amoc.xml?raw";
+import precisXml from "../__fixtures__/forecast/IDQ11295.xml?raw";
+import townXml from "../__fixtures__/forecast/IDQ11296.xml?raw";
 import { parseAmoc, parsePrecis, parseText } from "./parse";
-
-const fixture = (name: string) => readFileSync(new URL(`../__fixtures__/forecast/${name}`, import.meta.url), "utf8");
-const amoc = fixture("IDQ11295.amoc.xml");
-const precisXml = fixture("IDQ11295.xml");
-const townXml = fixture("IDQ11296.xml");
-const districtXml = fixture("IDQ10606.xml");
 
 describe("forecast XML parsing", () => {
   it("parses the amoc header", () => {
