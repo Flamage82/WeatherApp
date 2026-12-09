@@ -1,4 +1,5 @@
 import { handleApi } from "./api";
+import { runForecast } from "./forecast/job";
 import { openBomFtp } from "./ftp";
 import { runIngest } from "./ingest";
 
@@ -16,6 +17,28 @@ export function radarGlob(radar: Radar): string {
 /** True in UTC minute 0 of each hour: both radars check their map files hourly. */
 export function shouldRefreshMeta(scheduledTimeMs: number): boolean {
   return Math.floor(scheduledTimeMs / 60_000) % 60 === 0;
+}
+
+/** True at UTC minutes 5, 15, 25, …: the forecast check, kept off minute 0's hourly meta refresh. */
+export function shouldRunForecast(scheduledTimeMs: number): boolean {
+  return Math.floor(scheduledTimeMs / 60_000) % 10 === 5;
+}
+
+/** The forecast check on its own FTP connection. Never throws, so it can't affect radar. */
+async function ingestForecast(bucket: R2Bucket): Promise<string> {
+  let ftp;
+  try {
+    ftp = await openBomFtp();
+  } catch (e) {
+    return `forecast ftp open failed: ${e instanceof Error ? e.message : String(e)}`;
+  }
+  try {
+    return await runForecast({ ftp, bucket });
+  } catch (e) {
+    return `forecast failed: ${e instanceof Error ? e.message : String(e)}`;
+  } finally {
+    await ftp.close().catch(() => {});
+  }
 }
 
 /** One radar's ingest on its own FTP connection. Never throws, so one radar failing can't stop the other. */
@@ -54,12 +77,20 @@ export default {
     });
   },
 
-  /** Every minute: both radars in parallel, one log line. */
+  /**
+   * Every minute: both radars in parallel, then (every 10 minutes) the forecast check, one log line.
+   * The forecast waits for the radars so no more than two FTP sessions are open at once
+   * (each holds two connections; Workers allow six).
+   */
   async scheduled(event, env, ctx): Promise<void> {
     ctx.waitUntil(
-      Promise.all((["marburg", "stapylton"] as const).map((radar) => ingestRadar(radar, env.BUCKET, event.scheduledTime))).then(
-        (lines) => console.log(lines.join(" | ")),
-      ),
+      (async () => {
+        const lines = await Promise.all(
+          (["marburg", "stapylton"] as const).map((radar) => ingestRadar(radar, env.BUCKET, event.scheduledTime)),
+        );
+        if (shouldRunForecast(event.scheduledTime)) lines.push(await ingestForecast(env.BUCKET));
+        console.log(lines.join(" | "));
+      })(),
     );
   },
 } satisfies ExportedHandler<Env>;
