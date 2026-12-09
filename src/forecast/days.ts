@@ -40,10 +40,21 @@ export function tempsLabel(d: PrecisDay): { max: string; min: string } {
   return { max: d.max === null ? "—" : `${d.max}°`, min: d.min === null ? "" : `${d.min}°` };
 }
 
+const rainRange = ([a, b]: [number, number]) => (a === b ? `${a} mm` : `${a}–${b} mm`);
+
 /** "0–1 mm", "0 mm" for none; on today's tile with no amount, the chance ("50%"); otherwise "". */
 export function rainLabel(d: TileDay): string {
-  if (d.rainMm) return d.rainMm[0] === d.rainMm[1] ? `${d.rainMm[0]} mm` : `${d.rainMm[0]}–${d.rainMm[1]} mm`;
+  if (d.rainMm) return rainRange(d.rainMm);
   return d.isToday && d.pop !== null ? `${d.pop}%` : "";
+}
+
+/** The detail card's "Max 33° · Min 21°" and "Rain 0–1 mm · 30% chance", each part left out when missing. */
+export function detailLines(d: PrecisDay): { temps: string | null; rain: string | null } {
+  const join = (parts: (string | null)[]) => parts.filter(Boolean).join(" · ") || null;
+  return {
+    temps: join([d.max === null ? null : `Max ${d.max}°`, d.min === null ? null : `Min ${d.min}°`]),
+    rain: join([d.rainMm ? `Rain ${rainRange(d.rainMm)}` : null, d.pop === null ? null : `${d.pop}% chance`]),
+  };
 }
 
 /** The detail card's paragraph heading: "Ipswich forecast · 27 km away" or "Wide Bay and Burnett district". */

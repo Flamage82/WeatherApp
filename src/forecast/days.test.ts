@@ -7,7 +7,7 @@ import townXml from "../../worker/__fixtures__/forecast/IDQ11296.xml?raw";
 import { emptyForecast } from "../../worker/forecast/merge";
 import { parsePrecis, parseText } from "../../worker/forecast/parse";
 import { chooseTowns, type ForecastTown, type TownChoice } from "./chooseTowns";
-import { brisbaneDate, dayLabel, forecastDays, issuedLabel, longDate, paragraphLabel, rainLabel, tempsLabel } from "./days";
+import { brisbaneDate, dayLabel, detailLines, forecastDays, issuedLabel, longDate, paragraphLabel, rainLabel, tempsLabel } from "./days";
 
 const towns = townsJson as ForecastTown[];
 const file: ForecastFile = {
@@ -93,6 +93,14 @@ describe("labels", () => {
       "Brisbane forecast",
     );
     expect(paragraphLabel({ ...calvertChoice, paragraph: null })).toBeNull();
+  });
+
+  it("detail card lines leave out missing parts", () => {
+    expect(detailLines(days[2]!)).toEqual({ temps: "Max 33° · Min 21°", rain: "Rain 0–1 mm · 30% chance" });
+    expect(detailLines(days[0]!)).toEqual({ temps: null, rain: "50% chance" });
+    expect(detailLines(days[1]!)).toEqual({ temps: "Max 36° · Min 19°", rain: "20% chance" });
+    expect(detailLines({ ...days[2]!, min: null, pop: null })).toEqual({ temps: "Max 33°", rain: "Rain 0–1 mm" });
+    expect(detailLines({ ...days[2]!, max: null, rainMm: null, pop: null })).toEqual({ temps: "Min 21°", rain: null });
   });
 
   it("issue time in Brisbane time", () => {
