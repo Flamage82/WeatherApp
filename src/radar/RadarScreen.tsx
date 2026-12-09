@@ -70,6 +70,20 @@ const lightQuery = () => window.matchMedia("(prefers-color-scheme: light)");
 const styleFor = (light: boolean) => (light ? STYLE_LIGHT : STYLE_DARK);
 
 /**
+ * The dark style's labels are mid-grey with a thin halo: fine on black, nearly invisible over bright rain. In dark
+ * mode every text label becomes near-white with a heavy black halo, readable over both (spec §7.1).
+ */
+function brightenDarkLabels(map: maplibregl.Map) {
+  for (const l of map.getStyle()?.layers ?? []) {
+    if (l.type !== "symbol" || !l.layout?.["text-field"]) continue;
+    map.setPaintProperty(l.id, "text-color", "#f2f2f2");
+    map.setPaintProperty(l.id, "text-halo-color", "rgba(0,0,0,0.85)");
+    map.setPaintProperty(l.id, "text-halo-width", 1.6);
+    map.setPaintProperty(l.id, "text-halo-blur", 0.5);
+  }
+}
+
+/**
  * Put the radar above every road/boundary/fill layer but under the trailing run of label (symbol)
  * layers, so place names stay readable. (Some styles have early symbol layers, e.g. water names,
  * so "before the first symbol" would leave roads drawn over the rain.)
@@ -226,6 +240,7 @@ export function RadarScreen() {
 
     // Custom layers don't survive setStyle, so (re-)add the radar on every style load.
     map.on("style.load", () => {
+      if (!lightQuery().matches) brightenDarkLabels(map);
       if (view.layer) addRadarLayer(map, view.layer);
       view.onStoreChange();
     });

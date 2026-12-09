@@ -156,6 +156,7 @@ Mockups were reviewed with the user in a browser companion. The chosen layout is
 ### 7.1 Base map **(call)**
 - **MapLibre GL JS** with a free, muted vector base map based on OpenStreetMap, such as OpenFreeMap or Protomaps (builder picks; no API key preferred). Credit OSM on screen.
 - Dark style by default and light style in light mode, following the system setting **(call)**. Keep the base map muted so rain stands out.
+- **Labels in dark mode (user, 2026-12-09):** the dark style's grey labels vanish over bright rain, so every text label is restyled near-white with a heavy black halo. The light style's labels (black on a white halo) are left as they are.
 
 ### 7.2 Colours **(user chose scheme A, "refined classic")**
 - The familiar weather-radar rainbow with muddy colours removed: very light blue → blue → green → yellow → orange → red → magenta for the most severe.
