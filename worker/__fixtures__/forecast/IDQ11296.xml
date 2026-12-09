@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<product version="1.7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.bom.gov.au/schema/v1.7/product.xsd">
+    <amoc>
+        <source>
+            <sender>Australian Government Bureau of Meteorology</sender>
+            <region>Queensland</region>
+            <office>QLDRO</office>
+            <copyright>http://www.bom.gov.au/other/copyright.shtml</copyright>
+            <disclaimer>http://www.bom.gov.au/other/disclaimer.shtml</disclaimer>
+        </source>
+        <identifier>IDQ11296</identifier>
+        <issue-time-utc>2026-12-08T23:36:38Z</issue-time-utc>
+        <issue-time-local tz="EST">2026-12-09T09:36:38+10:00</issue-time-local>
+        <sent-time>2026-12-08T23:36:38Z</sent-time>
+        <expiry-time>2026-12-09T23:36:38Z</expiry-time>
+        <validity-bgn-time-local tz="EST">2026-12-09T00:00:00+10:00</validity-bgn-time-local>
+        <validity-end-time-local tz="EST">2026-12-15T23:59:59+10:00</validity-end-time-local>
+        <next-routine-issue-time-utc>2026-12-09T05:30:00Z</next-routine-issue-time-utc>
+        <next-routine-issue-time-local tz="EST">2026-12-09T15:30:00+10:00</next-routine-issue-time-local>
+        <status>O</status>
+        <service>WSP</service>
+        <sub-service>FTW</sub-service>
+        <product-type>F</product-type>
+        <phase>UPD</phase>
+    </amoc>
+    <forecast>
+        <area aac="QLD_FA001" description="Queensland" type="region"/>
+        <area aac="QLD_PW015" description="Southeast Coast" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT001" description="Brisbane" type="location" parent-aac="QLD_PW015">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the late morning and afternoon. A thunderstorm likely in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Light winds becoming northerly 15 to 20 km/h in the early afternoon then becoming light in the evening.</text>
+                <text type="fire_danger">No Rating</text>
+                <text type="uv_alert">Sun protection 7:20am to 3:50pm, UV Index predicted to reach 12 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northerly 15 to 20 km/h in the early afternoon then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming north to northeasterly 15 to 25 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Light winds becoming north to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT053" description="Caloundra" type="location" parent-aac="QLD_PW015">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Light winds becoming northerly 15 to 20 km/h in the early afternoon.</text>
+                <text type="fire_danger">No Rating</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the late morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Winds north to northwesterly 15 to 20 km/h becoming light before dawn then becoming northerly 15 to 20 km/h in the middle of the day.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the morning and afternoon. Light winds becoming northeasterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming north to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming north to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT014" description="Ipswich" type="location" parent-aac="QLD_PW015">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Light winds.</text>
+                <text type="fire_danger">No Rating</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 12 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding. Light winds becoming northerly 15 to 20 km/h in the late afternoon then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT003" description="Surfers Paradise" type="location" parent-aac="QLD_PW015">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely from the late morning. The chance of a thunderstorm, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Winds northerly 15 to 20 km/h tending northwesterly in the late evening.</text>
+                <text type="fire_danger">No Rating</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the late afternoon and evening. Winds northwesterly 15 to 20 km/h tending northerly 15 to 25 km/h in the middle of the day then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming north to northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 20 to 25 km/h during the day then tending northerly 15 to 20 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming north to northeasterly 15 to 25 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northwest to northeasterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds north to northwesterly 15 to 20 km/h tending north to northeasterly 15 to 25 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW013" description="Darling Downs and Granite Belt" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT011" description="Goondiwindi" type="location" parent-aac="QLD_PW013">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the late morning and afternoon. A thunderstorm likely in the late morning and afternoon, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Winds north to northwesterly 20 to 30 km/h tending north to northeasterly 15 to 25 km/h in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 4:00pm, UV Index predicted to reach 12 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming westerly 15 to 20 km/h in the middle of the day then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny day. Slight chance of a shower later in the day. The chance of a thunderstorm later in the day. Winds northeasterly 15 to 20 km/h tending northerly during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Sunny day. Slight chance of a shower later in the day. The chance of a thunderstorm later in the day. Light winds becoming northerly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny day. Medium chance of showers later in the day. The chance of a thunderstorm later in the day. Light winds becoming northerly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT021" description="Toowoomba" type="location" parent-aac="QLD_PW013">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Cloudy. High chance of showers, most likely from the late morning. A thunderstorm likely in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Winds northerly 15 to 20 km/h tending northwesterly in the middle of the day.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding. Winds northwesterly 15 to 20 km/h becoming light before dawn then becoming northwesterly 15 to 25 km/h in the morning.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming easterly 15 to 20 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Light winds becoming easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Sunny. Light winds becoming easterly 15 to 20 km/h later.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm. Light winds becoming easterly 15 to 20 km/h later.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW014" description="Wide Bay and Burnett" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT005" description="Bundaberg" type="location" parent-aac="QLD_PW014">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the evening. The chance of a thunderstorm in the afternoon and evening. Winds northerly 15 to 25 km/h becoming light in the late evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers from the late morning. The chance of a thunderstorm in the afternoon and evening. Winds northwesterly 15 to 20 km/h tending northerly 15 to 25 km/h in the morning then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming east to northeasterly 15 to 25 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming northeasterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT012" description="Gympie" type="location" parent-aac="QLD_PW014">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Light winds.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:20am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Medium chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower later in the day. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower later in the day. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT013" description="Hervey Bay" type="location" parent-aac="QLD_PW014">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny day. Slight chance of a shower, most likely in the late afternoon and evening. The chance of a thunderstorm in the late afternoon and evening. Winds northerly 15 to 25 km/h tending northwesterly 15 to 20 km/h in the late evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:20am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers from the late morning. The chance of a thunderstorm in the afternoon and evening. Winds northwesterly 15 to 20 km/h tending northerly 15 to 25 km/h in the morning.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the morning and afternoon. The chance of a thunderstorm in the afternoon. Winds northwesterly 15 to 20 km/h becoming light during the morning then becoming northerly 15 to 20 km/h during the afternoon.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT017" description="Maryborough" type="location" parent-aac="QLD_PW014">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northerly 15 to 20 km/h in the early afternoon then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:20am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely from the late morning. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW007" description="Capricornia" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT010" description="Gladstone" type="location" parent-aac="QLD_PW007">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny day. Medium chance of showers, most likely in the evening. Winds northeasterly 15 to 20 km/h tending northerly in the evening then becoming light in the late evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers from the late morning. The chance of a thunderstorm in the afternoon and evening. Light winds becoming north to northeasterly 15 to 20 km/h in the middle of the day then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming easterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. Light winds becoming easterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Slight chance of a shower during the morning. Mostly sunny afternoon. Light winds becoming easterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming easterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT019" description="Rockhampton" type="location" parent-aac="QLD_PW007">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h in the late afternoon then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely from the late morning. A thunderstorm likely in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming easterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely during the morning. Light winds becoming easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Slight chance of a shower during the morning. Mostly sunny afternoon. Light winds becoming easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW008" description="Central Highlands and Coalfields" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT009" description="Emerald" type="location" parent-aac="QLD_PW008">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Becoming cloudy. High chance of showers, most likely in the late afternoon and evening. A thunderstorm likely in the afternoon and evening. Light winds.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:10pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. Winds northeasterly 15 to 20 km/h.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds northeasterly 15 to 20 km/h.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Sunny. Winds northeasterly 15 to 20 km/h.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW006" description="Central Coast and Whitsundays" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT016" description="Mackay" type="location" parent-aac="QLD_PW006">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Sunny. Light winds becoming northeasterly 15 to 20 km/h in the early afternoon then becoming light in the late afternoon.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny day. Slight chance of a shower at night. Light winds becoming northerly 15 to 20 km/h in the middle of the day then tending northeasterly in the early afternoon.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon. Light winds becoming easterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers. Light winds becoming easterly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Medium chance of showers, most likely during the morning. Mostly sunny afternoon. Light winds becoming easterly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. Light winds becoming easterly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW005" description="Herbert and Lower Burdekin" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT022" description="Townsville" type="location" parent-aac="QLD_PW005">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Sunny. Winds northeasterly 15 to 20 km/h becoming light in the late afternoon.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:00am to 4:10pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming northerly 15 to 20 km/h in the middle of the day then tending northeasterly in the early afternoon.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the day then becoming light during the afternoon.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers. Light winds becoming east to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely during the morning. Light winds becoming east to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. Light winds becoming east to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW004" description="North Tropical Coast and Tablelands" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT006" description="Cairns" type="location" parent-aac="QLD_PW004">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny. Winds southeasterly 15 to 20 km/h tending easterly 15 to 25 km/h in the middle of the day then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:00am to 4:10pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming east to northeasterly 15 to 20 km/h in the middle of the day then becoming light in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon. Light winds becoming easterly 15 to 20 km/h during the day then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon. Light winds becoming east to southeasterly 15 to 25 km/h during the morning then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely later in the day. Light winds becoming east to southeasterly 20 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers. Light winds becoming east to southeasterly 20 to 30 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely during the morning. Light winds becoming east to southeasterly 20 to 30 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW003" description="Northern Goldfields and Upper Flinders" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT008" description="Charters Towers" type="location" parent-aac="QLD_PW003">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h in the late afternoon then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:50am to 4:10pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny morning. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Medium chance of showers in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely later in the day. Light winds becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. Winds easterly 15 to 20 km/h tending northeasterly 15 to 25 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. Light winds becoming east to northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW001" description="Peninsula" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT023" description="Weipa" type="location" parent-aac="QLD_PW001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:20pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the late afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. High chance of showers in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely later in the day. A thunderstorm likely later in the day. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely later in the day. The chance of a thunderstorm. Light winds becoming easterly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers. The chance of a thunderstorm. Light winds becoming easterly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW010" description="North West" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT018" description="Mount Isa" type="location" parent-aac="QLD_PW010">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the late afternoon and evening. A thunderstorm likely in the afternoon and evening. Light winds.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:30pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm later in the day. Light winds becoming northwesterly 15 to 20 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm. Light winds.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW009" description="Central West" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT015" description="Longreach" type="location" parent-aac="QLD_PW009">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the late morning and afternoon. Winds northwest to northeasterly 20 to 30 km/h tending northwest to southwesterly 15 to 20 km/h in the early afternoon then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:00am to 4:20pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Winds north to northeasterly 15 to 20 km/h becoming light in the morning then becoming east to northeasterly 20 to 25 km/h in the late evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Winds northeasterly 15 to 25 km/h becoming light during the day then becoming easterly 15 to 25 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon. The chance of a thunderstorm in the afternoon. Winds northeasterly 20 to 30 km/h.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds northeasterly 20 to 30 km/h.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds northeasterly 25 to 35 km/h.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds northeasterly 20 to 30 km/h tending easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW012" description="Maranoa and Warrego" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT007" description="Charleville" type="location" parent-aac="QLD_PW012">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon. A thunderstorm likely from the late morning, possibly severe with damaging winds. Winds north to northwesterly 20 to 30 km/h becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:50am to 4:10pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northerly 15 to 25 km/h during the morning then becoming light during the day.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower later in the day. The chance of a thunderstorm later in the day. Light winds becoming northerly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower later in the day. The chance of a thunderstorm later in the day. Winds northerly 15 to 25 km/h.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely later in the day. The chance of a thunderstorm. Light winds becoming northerly 15 to 25 km/h during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PT020" description="Roma" type="location" parent-aac="QLD_PW012">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Very high chance of showers, most likely in the late morning and afternoon. Thunderstorms from the late morning, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Winds northerly 20 to 30 km/h tending northwesterly 15 to 25 km/h in the middle of the day then becoming light in the evening.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming west to northwesterly 15 to 25 km/h in the morning then tending north to northwesterly 15 to 20 km/h in the evening.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Winds northerly 15 to 20 km/h becoming light during the morning then becoming northeasterly 15 to 20 km/h during the evening.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Mostly sunny. Winds northerly 15 to 20 km/h tending northeasterly during the day.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds north to northeasterly 15 to 25 km/h.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm later in the day. Winds northeasterly 15 to 20 km/h tending northerly during the morning.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW011" description="Channel Country" type="public-district" parent-aac="QLD_FA001"/>
+        <area aac="QLD_PT004" description="Birdsville" type="location" parent-aac="QLD_PW011">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Sunny. Winds southeasterly 20 to 25 km/h turning south to southwesterly 20 to 30 km/h in the early afternoon.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:40pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny. Light winds becoming east to southeasterly 15 to 20 km/h in the morning then tending southeast to southwesterly in the middle of the day.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Sunny. Winds southeasterly 15 to 20 km/h tending easterly 20 to 30 km/h during the morning then turning south to southeasterly 15 to 20 km/h during the afternoon.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Sunny. Winds northeast to southeasterly 20 to 30 km/h tending northwest to northeasterly during the morning then tending southeast to southwesterly 15 to 20 km/h during the afternoon.</text>
+            </forecast-period>
+            <forecast-period index="4" start-time-local="2026-12-13T00:00:00+10:00" end-time-local="2026-12-14T00:00:00+10:00" start-time-utc="2026-12-12T14:00:00Z" end-time-utc="2026-12-13T14:00:00Z">
+                <text type="forecast">Partly cloudy. Winds northeast to southeasterly 15 to 25 km/h tending northwest to northeasterly 20 to 30 km/h during the morning.</text>
+            </forecast-period>
+            <forecast-period index="5" start-time-local="2026-12-14T00:00:00+10:00" end-time-local="2026-12-15T00:00:00+10:00" start-time-utc="2026-12-13T14:00:00Z" end-time-utc="2026-12-14T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower later in the day. The chance of a thunderstorm later in the day. Winds northwest to northeasterly 20 to 30 km/h becoming northeasterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+            <forecast-period index="6" start-time-local="2026-12-15T00:00:00+10:00" end-time-local="2026-12-16T00:00:00+10:00" start-time-utc="2026-12-14T14:00:00Z" end-time-utc="2026-12-15T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm later in the day. Winds northeasterly 15 to 25 km/h tending easterly 15 to 20 km/h during the day.</text>
+            </forecast-period>
+        </area>
+    </forecast>
+</product>

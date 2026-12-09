@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<amoc version="1.7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.bom.gov.au/schema/v1.7/amoc.xsd">
+    <source>
+        <sender>Australian Government Bureau of Meteorology</sender>
+        <region>Queensland</region>
+        <office>QLDRO</office>
+        <copyright>http://www.bom.gov.au/other/copyright.shtml</copyright>
+        <disclaimer>http://www.bom.gov.au/other/disclaimer.shtml</disclaimer>
+    </source>
+    <identifier>IDQ11295</identifier>
+    <issue-time-utc>2026-12-09T05:10:00Z</issue-time-utc>
+    <issue-time-local tz="EST">2026-12-09T15:10:00+10:00</issue-time-local>
+    <sent-time>2026-12-09T05:10:08Z</sent-time>
+    <expiry-time>2026-12-10T05:10:00Z</expiry-time>
+    <validity-bgn-time-local tz="EST">2026-12-09T15:00:00+10:00</validity-bgn-time-local>
+    <validity-end-time-local tz="EST">2026-12-16T23:59:59+10:00</validity-end-time-local>
+    <next-routine-issue-time-utc>2026-12-09T17:10:00Z</next-routine-issue-time-utc>
+    <next-routine-issue-time-local tz="EST">2026-12-10T03:10:00+10:00</next-routine-issue-time-local>
+    <status>O</status>
+    <service>WSP</service>
+    <sub-service>FPR</sub-service>
+    <product-type>F</product-type>
+    <phase>NEW</phase>
+</amoc>

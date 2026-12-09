@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<product version="1.7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.bom.gov.au/schema/v1.7/product.xsd">
+    <amoc>
+        <source>
+            <sender>Australian Government Bureau of Meteorology</sender>
+            <region>Queensland</region>
+            <office>QLDRO</office>
+            <copyright>http://www.bom.gov.au/other/copyright.shtml</copyright>
+            <disclaimer>http://www.bom.gov.au/other/disclaimer.shtml</disclaimer>
+        </source>
+        <identifier>IDQ10606</identifier>
+        <issue-time-utc>2026-12-08T23:36:39Z</issue-time-utc>
+        <issue-time-local tz="EST">2026-12-09T09:36:39+10:00</issue-time-local>
+        <sent-time>2026-12-08T23:36:39Z</sent-time>
+        <expiry-time>2026-12-09T23:36:39Z</expiry-time>
+        <validity-bgn-time-local tz="EST">2026-12-09T00:00:00+10:00</validity-bgn-time-local>
+        <validity-end-time-local tz="EST">2026-12-12T23:59:59+10:00</validity-end-time-local>
+        <next-routine-issue-time-utc>2026-12-09T05:15:00Z</next-routine-issue-time-utc>
+        <next-routine-issue-time-local tz="EST">2026-12-09T15:15:00+10:00</next-routine-issue-time-local>
+        <status>O</status>
+        <service>WSP</service>
+        <sub-service>FDS</sub-service>
+        <product-type>F</product-type>
+        <phase>UPD</phase>
+    </amoc>
+    <forecast>
+        <area aac="QLD_FA001" description="Queensland" type="region"/>
+        <area aac="QLD_PW015" description="Southeast Coast" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. A thunderstorm likely, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Light winds. Daytime maximum temperatures around 30.</text>
+                <text type="fire_danger">No Rating</text>
+                <text type="uv_alert">Sun protection 7:20am to 3:50pm, UV Index predicted to reach 12 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. The chance of fog in the south in the early morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding inland. Light winds becoming north to northwesterly 15 to 20 km/h in the early afternoon then becoming light in the evening. Overnight temperatures falling to around 20 with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds. Overnight temperatures falling to the low 20s with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. The chance of morning fog in the south. Slight chance of a shower in the morning and afternoon. The chance of a thunderstorm in the afternoon. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening. Overnight temperatures falling to between 19 and 22 with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW013" description="Darling Downs and Granite Belt" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the late morning and afternoon. A thunderstorm likely, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding. Winds north to northwesterly 20 to 30 km/h decreasing to 15 to 20 km/h in the evening. Daytime maximum temperatures 28 to 36.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the north in the afternoon and evening. Near zero chance of rain elsewhere. The chance of a thunderstorm in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding. Winds north to northwesterly 15 to 20 km/h tending west to northwesterly 15 to 25 km/h in the morning then turning north to northeasterly 15 to 20 km/h in the late afternoon. Overnight temperatures falling to between 18 and 22 with daytime temperatures reaching 33 to 38.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. The chance of morning fog over the Granite Belt. Medium chance of showers in the north, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming north to northeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to around 20 with daytime temperatures reaching 32 to 40.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. The chance of morning fog in the far east. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Winds northerly 15 to 20 km/h becoming light during the day then becoming northeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to between 19 and 23 with daytime temperatures reaching 33 to 40.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW014" description="Wide Bay and Burnett" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers inland, medium chance elsewhere. A thunderstorm likely in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding inland. Winds north to northwesterly 15 to 20 km/h becoming light in the evening. Daytime maximum temperatures around 30.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:30am to 3:50pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers inland, medium chance elsewhere. A thunderstorm likely in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding inland. Light winds becoming north to northwesterly 15 to 20 km/h in the morning then becoming light in the late afternoon. Overnight temperatures falling to between 19 and 22 with daytime temperatures reaching the low 30s.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. A thunderstorm likely in the morning and afternoon. Light winds. Overnight temperatures falling to the low 20s with daytime temperatures reaching the low 30s.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening. Overnight temperatures falling to around 20 with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW007" description="Capricornia" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the south, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening, possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding in the south. Winds north to northeasterly 15 to 20 km/h becoming light in the evening. Daytime maximum temperatures in the low to mid 30s.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers inland, medium chance elsewhere. A thunderstorm likely in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding in the south. Light winds becoming north to northwesterly 15 to 20 km/h in the middle of the day then tending north to northeasterly in the early afternoon. Overnight temperatures falling to between 19 and 23 with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. A thunderstorm likely in the afternoon and evening. Light winds. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching the low 30s.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 20 km/h during the day then becoming light during the evening. Overnight temperatures falling to between 19 and 23 with daytime temperatures reaching the low to mid 30s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW008" description="Central Highlands and Coalfields" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers in the south, medium chance elsewhere. A thunderstorm likely in the afternoon and evening. Thunderstorms possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding in the afternoon and evening. Winds northwest to northeasterly 15 to 20 km/h becoming light in the evening. Daytime maximum temperatures 32 to 38.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:10pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening, possibly severe with heavy rain which may lead to flash flooding. Light winds becoming north to northwesterly 15 to 20 km/h in the morning then becoming light in the middle of the day. Overnight temperatures falling to between 19 and 22 with daytime temperatures reaching 32 to 37.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 20 km/h during the afternoon then becoming light during the evening. Overnight temperatures falling to between 19 and 22 with daytime temperatures reaching 31 to 37.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 20 km/h during the afternoon. Overnight temperatures falling to the low 20s with daytime temperatures reaching the low to high 30s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW006" description="Central Coast and Whitsundays" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower inland, near zero chance elsewhere. The chance of a thunderstorm inland in the afternoon and evening. Winds northeasterly 15 to 25 km/h becoming light in the late evening. Daytime maximum temperatures 30 to 36.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers inland, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 25 km/h in the middle of the day then becoming light in the late evening. Overnight temperatures falling to the low 20s with daytime temperatures reaching 31 to 36.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 20 km/h during the day then becoming light during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 30 to 35.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming easterly 15 to 25 km/h during the morning then becoming light during the evening. Overnight temperatures falling to the low 20s with daytime temperatures reaching 30 to 35.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW005" description="Herbert and Lower Burdekin" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny. The chance of a thunderstorm inland in the afternoon and evening. Winds northeasterly 15 to 25 km/h becoming light in the late evening. Daytime maximum temperatures 31 to 37.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:00am to 4:10pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers inland, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 25 km/h in the middle of the day then becoming light in the late evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 33 to 38.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeasterly 15 to 25 km/h during the day then becoming light during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 32 to 37.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 25 km/h during the day then becoming light during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 31 to 37.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW004" description="North Tropical Coast and Tablelands" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny day. The chance of a thunderstorm in the south in the late afternoon and evening. Winds easterly 15 to 25 km/h becoming light in the late evening. Daytime maximum temperatures 30 to 36.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:00am to 4:10pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 25 km/h in the middle of the day. Overnight temperatures falling to between 17 and 22 with daytime temperatures reaching 31 to 37.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming easterly 15 to 25 km/h during the day then becoming light during the evening. Overnight temperatures falling to between 19 and 24 with daytime temperatures reaching 30 to 37.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the morning and afternoon. The chance of a thunderstorm in the afternoon and evening. Light winds becoming easterly 15 to 25 km/h during the morning. Overnight temperatures falling to 20 to 25 with daytime temperatures reaching 30 to 37.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW003" description="Northern Goldfields and Upper Flinders" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower in the south, most likely in the afternoon and evening. Near zero chance of rain elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds northwest to northeasterly 15 to 25 km/h tending northeast to southeasterly in the middle of the day. Daytime maximum temperatures 36 to 41.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:50am to 4:10pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Sunny morning. Medium chance of showers in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Winds northwest to northeasterly 15 to 20 km/h tending northwest to southwesterly in the middle of the day then becoming light in the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching around 40.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the north, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds northwest to northeasterly 15 to 25 km/h becoming light during the day then becoming east to northeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 35 to 41.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny morning. Slight chance of a shower in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Winds north to northeasterly 15 to 25 km/h tending northeast to southeasterly 15 to 20 km/h during the day then tending northeasterly during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 35 to 41.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW001" description="Peninsula" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers north of Coen, most likely in the late morning and afternoon. Near zero chance of rain elsewhere. The chance of a thunderstorm from the late morning. Winds east to northeasterly 15 to 20 km/h. Daytime maximum temperatures 34 to 40.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:20pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeast to southeasterly 15 to 25 km/h in the middle of the day then becoming light in the late evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 35 to 40.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeast to southeasterly 15 to 20 km/h during the day then becoming light during the evening. Overnight temperatures falling to the mid 20s with daytime temperatures reaching the mid to high 30s.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm in the afternoon and evening. Light winds becoming east to northeasterly 15 to 25 km/h during the day then becoming light during the evening. Overnight temperatures falling to the mid 20s with daytime temperatures reaching the mid to high 30s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW002" description="Gulf Country" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm from the late morning. Winds northwest to northeasterly 15 to 25 km/h becoming light in the late evening. Daytime maximum temperatures around 40.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:30pm, UV Index predicted to reach 12 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. The chance of a thunderstorm. Light winds becoming north to northwesterly 15 to 20 km/h in the morning then tending northwest to southwesterly 15 to 25 km/h in the early afternoon. Overnight temperatures falling to the mid to high 20s with daytime temperatures reaching around 40.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers in the north, medium chance elsewhere. The chance of a thunderstorm. Winds northwest to northeasterly 15 to 20 km/h tending northwest to southwesterly during the afternoon then tending north to northwesterly during the evening. Overnight temperatures falling to the mid 20s with daytime temperatures reaching around 40.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the north, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northwest to northeasterly 15 to 20 km/h during the morning then becoming light during the evening. Overnight temperatures falling to the mid 20s with daytime temperatures reaching around 40.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW010" description="North West" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. A thunderstorm likely in the afternoon and evening. Winds northwest to northeasterly 15 to 25 km/h tending southeast to southwesterly 15 to 20 km/h in the late afternoon then becoming light in the evening. Daytime maximum temperatures in the low 40s.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:30pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers in the northwest, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming southeast to southwesterly 15 to 25 km/h in the middle of the day then tending northwest to northeasterly 15 to 20 km/h in the late evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching the low 40s.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Partly cloudy. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northwest to northeasterly 15 to 20 km/h during the morning then tending southeast to southwesterly during the afternoon. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching the low to mid 40s.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower in the northwest, near zero chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming north to northwesterly 15 to 25 km/h during the morning then tending north to northeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching the low to mid 40s.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW009" description="Central West" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers, most likely in the afternoon and evening. A thunderstorm likely from the late morning. Winds north to northwesterly 20 to 30 km/h tending northwest to southwesterly 15 to 20 km/h in the early afternoon then tending northeast to southeasterly in the evening. Daytime maximum temperatures 36 to 42.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:10am to 4:30pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Partly cloudy. Medium chance of showers east of Longreach, slight chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds northwest to northeasterly 15 to 20 km/h tending northwest to southwesterly in the middle of the day then tending northeast to southeasterly 15 to 25 km/h in the evening. Overnight temperatures falling to the low 20s with daytime temperatures reaching 35 to 41.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Winds north to northeasterly 15 to 25 km/h becoming light during the day then becoming east to northeasterly 15 to 25 km/h during the evening. Overnight temperatures falling to the low 20s with daytime temperatures reaching 35 to 42.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower. The chance of a thunderstorm in the afternoon and evening. Winds northeasterly 20 to 30 km/h. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 37 to 42.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW012" description="Maranoa and Warrego" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Partly cloudy. High chance of showers in the northeast, medium chance elsewhere. A thunderstorm likely from the late morning. Thunderstorms possibly severe with damaging winds, large hail and heavy rain which may lead to flash flooding from the late morning. Winds north to northwesterly 20 to 30 km/h tending northwest to southwesterly in the middle of the day then tending northwest to northeasterly 15 to 25 km/h in the evening. Daytime maximum temperatures 34 to 39.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 7:40am to 4:00pm, UV Index predicted to reach 13 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower in the northeast in the afternoon and evening. Near zero chance of rain elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds northwest to northeasterly 15 to 20 km/h becoming light before dawn then becoming southeast to southwesterly 15 to 25 km/h in the early morning. Overnight temperatures falling to the low 20s with daytime temperatures reaching the mid to high 30s.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower in the northeast in the morning and afternoon. Near zero chance of rain elsewhere. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northeast to southeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to around 20 with daytime temperatures reaching 35 to 40.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Sunny morning. The chance of a thunderstorm in the afternoon and evening. Light winds becoming northerly 15 to 25 km/h during the morning then tending northeasterly 15 to 20 km/h during the afternoon. Overnight temperatures falling to 20 to 25 with daytime temperatures reaching 36 to 41.</text>
+            </forecast-period>
+        </area>
+        <area aac="QLD_PW011" description="Channel Country" type="public-district" parent-aac="QLD_FA001">
+            <forecast-period index="0" start-time-local="2026-12-09T00:00:00+10:00" end-time-local="2026-12-10T00:00:00+10:00" start-time-utc="2026-12-08T14:00:00Z" end-time-utc="2026-12-09T14:00:00Z">
+                <text type="forecast">Mostly sunny. Medium chance of showers in the northeast in the late morning and afternoon. Near zero chance of rain elsewhere. The chance of a thunderstorm in the late morning and afternoon. Winds southeast to southwesterly 20 to 30 km/h. Daytime maximum temperatures around 40.</text>
+                <text type="fire_danger">Moderate</text>
+                <text type="uv_alert">Sun protection 8:20am to 4:40pm, UV Index predicted to reach 14 [Extreme]</text>
+            </forecast-period>
+            <forecast-period index="1" start-time-local="2026-12-10T00:00:00+10:00" end-time-local="2026-12-11T00:00:00+10:00" start-time-utc="2026-12-09T14:00:00Z" end-time-utc="2026-12-10T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower in the northeast, near zero chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds south to southeasterly 15 to 25 km/h tending east to southeasterly 20 to 30 km/h in the morning then tending south to southeasterly 15 to 25 km/h in the middle of the day. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 37 to 43.</text>
+            </forecast-period>
+            <forecast-period index="2" start-time-local="2026-12-11T00:00:00+10:00" end-time-local="2026-12-12T00:00:00+10:00" start-time-utc="2026-12-10T14:00:00Z" end-time-utc="2026-12-11T14:00:00Z">
+                <text type="forecast">Mostly sunny. Slight chance of a shower in the northeast, near zero chance elsewhere. The chance of a thunderstorm in the afternoon and evening. Winds east to southeasterly 20 to 30 km/h tending southeast to southwesterly 15 to 20 km/h during the afternoon then tending east to southeasterly during the evening. Overnight temperatures falling to the low to mid 20s with daytime temperatures reaching 39 to 44.</text>
+            </forecast-period>
+            <forecast-period index="3" start-time-local="2026-12-12T00:00:00+10:00" end-time-local="2026-12-13T00:00:00+10:00" start-time-utc="2026-12-11T14:00:00Z" end-time-utc="2026-12-12T14:00:00Z">
+                <text type="forecast">Mostly sunny day. The chance of a thunderstorm in the east in the afternoon and evening. Winds northeast to southeasterly 20 to 30 km/h tending northwest to northeasterly during the morning then tending northeast to southeasterly 15 to 20 km/h during the evening. Overnight temperatures falling to the mid to high 20s with daytime temperatures reaching 41 to 46.</text>
+            </forecast-period>
+        </area>
+    </forecast>
+</product>
