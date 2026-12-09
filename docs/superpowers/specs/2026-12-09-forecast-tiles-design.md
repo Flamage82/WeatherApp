@@ -43,9 +43,9 @@ All files are in `ftp://ftp.bom.gov.au/anon/gen/fwo/` and use BOM's AMOC product
 
 Facts the design relies on:
 - **Period times** are given in both local and UTC (`start-time-local`, `start-time-utc`). Queensland has no daylight saving. Period 0 starts at the issue time and runs to local midnight. Later periods run midnight to midnight.
-- **The afternoon issue (about 15:10) drops today's max/min** and gives period 0 only an icon, precis text and chance of rain. The issues seen were 15:10 (précis), with the next routine issue at 03:10. Town and district text are issued about 09:30 and 15:30.
+- **The afternoon issue (about 15:10) drops today's max/min** and gives period 0 only an icon, precis text and chance of rain. The issues seen were 15:10 (précis), with the next routine issue early the next morning (05:06 on 10 Dec, with the town and district text at 05:09). Town and district text are also issued about 09:30 and 15:30.
 - **`precipitation_range` is absent on many days** (low chance). This means "no amount given", not an error.
-- **Today's min/max in the morning issue is assumed, not verified.** BOM keeps only the latest file, so the builder confirms with the first morning issue the Worker stores that period 0 of the 03:10 issue has `air_temperature_maximum` (and possibly the minimum). If it has neither, nothing is lost: carry-forward (§4.2) works by date, so today's values come from the previous afternoon's issue, where today was "tomorrow". "—" only appears when no stored issue ever had a value for that date.
+- **The morning issue gives today's max but no min (verified 10 Dec 2026).** On 10 Dec, all three products were issued at about 05:06–05:09 Brisbane time. Laidley's period 0 had `air_temperature_maximum` 36 and no minimum. The stored day showed max 36, min 19 (carried from the previous evening's issue, where today was "tomorrow") and `carried: true`. Ipswich's period 0 town text had `fire_danger` and `uv_alert`. Carry-forward (§4.2) works by date, so the missing min costs nothing. "—" only appears when no stored issue ever had a value for that date. Still to confirm: after the afternoon issue, today keeps its max, `carried`.
 - Field values arrive as text, including units ("30%", "0 to 10 mm"). The Worker converts them to numbers (§4.4).
 
 ## 4. Worker
