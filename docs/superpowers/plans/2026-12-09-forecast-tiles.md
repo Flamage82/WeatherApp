@@ -87,7 +87,7 @@ export type ForecastFile = {
   - `parseText(xml: string, areaType: "location" | "public-district"): Record<string, ForecastArea<TextDay>>`
   - `decodeXml(s: string): string`
 
-- [ ] **Step 1: Write the failing tests** (load fixtures with `readFileSync(new URL("../__fixtures__/forecast/IDQ11295.xml", import.meta.url), "utf8")`)
+- [x] **Step 1: Write the failing tests** (load fixtures with `readFileSync(new URL("../__fixtures__/forecast/IDQ11295.xml", import.meta.url), "utf8")`)
 
 ```ts
 it("parses the amoc header", () => {
@@ -124,10 +124,10 @@ it("decodes entities and tolerates CRLF", () => {   // Review Focus 5
 });
 ```
 
-- [ ] **Step 2: Run** `npx vitest run worker/forecast/parse.test.ts`. Expected: FAIL (module not found).
-- [ ] **Step 3: Implement** `shared/forecast.ts` and `worker/forecast/parse.ts`. Use regex scanning, with no dependency. Self-closing `<area .../>` tags (region and district headers) must be skipped, not matched up to a later `</area>`. Match the opening tag's own `>` and not `/>`. `date` = `start-time-local.slice(0, 10)`. `precipitation_range` "A to B mm" → `[A, B]`. `probability_of_precipitation` "N%" → N. `forecast_icon_code` → number. `air_temperature_minimum`/`maximum` → number. Missing values are `null`. In text files, `forecast` → `text`, `fire_danger` → `fireDanger`, `uv_alert` → `uv` (left out when absent). Decode `&amp; &lt; &gt; &quot; &apos;` and numeric `&#N;`/`&#xH;`. Trim text.
-- [ ] **Step 4: Run** the tests again. Expected: PASS.
-- [ ] **Step 5: Commit** `git add shared/forecast.ts worker/forecast && git commit -m "Forecast: types and BOM XML parsers"`
+- [x] **Step 2: Run** `npx vitest run worker/forecast/parse.test.ts`. Expected: FAIL (module not found).
+- [x] **Step 3: Implement** `shared/forecast.ts` and `worker/forecast/parse.ts`. Use regex scanning, with no dependency. Self-closing `<area .../>` tags (region and district headers) must be skipped, not matched up to a later `</area>`. Match the opening tag's own `>` and not `/>`. `date` = `start-time-local.slice(0, 10)`. `precipitation_range` "A to B mm" → `[A, B]`. `probability_of_precipitation` "N%" → N. `forecast_icon_code` → number. `air_temperature_minimum`/`maximum` → number. Missing values are `null`. In text files, `forecast` → `text`, `fire_danger` → `fireDanger`, `uv_alert` → `uv` (left out when absent). Decode `&amp; &lt; &gt; &quot; &apos;` and numeric `&#N;`/`&#xH;`. Trim text.
+- [x] **Step 4: Run** the tests again. Expected: PASS.
+- [x] **Step 5: Commit** `git add shared/forecast.ts worker/forecast && git commit -m "Forecast: types and BOM XML parsers"`
 
 ---
 
@@ -143,7 +143,7 @@ it("decodes entities and tolerates CRLF", () => {   // Review Focus 5
   - `emptyForecast(): ForecastFile`: every source is `{ sentUtc: "", issueUtc: "", lastError: null }`, and every part is `{}`.
   - `carryForward(prev: ForecastFile["precis"] | null, next: ForecastFile["precis"]): ForecastFile["precis"]`. Returns a new object. For each town and day in `next` where `max` (or `min`) is null and `prev` has the same town and **same date** with a non-null value, it copies that value and sets `carried: true`. It never mutates its inputs.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 const day = (date: string, min: number | null, max: number | null): PrecisDay =>
@@ -172,10 +172,10 @@ it("carried values chain into the next issue", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx vitest run worker/forecast/merge.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement** both functions in `worker/forecast/merge.ts`.
-- [ ] **Step 4: Run** the tests again. Expected: PASS.
-- [ ] **Step 5: Commit** `git commit -m "Forecast: carry today's min/max forward"`
+- [x] **Step 2: Run** `npx vitest run worker/forecast/merge.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement** both functions in `worker/forecast/merge.ts`.
+- [x] **Step 4: Run** the tests again. Expected: PASS.
+- [x] **Step 5: Commit** `git commit -m "Forecast: carry today's min/max forward"`
 
 ---
 
@@ -200,7 +200,7 @@ it("carried values chain into the next issue", () => {
 4. If no source changed and no `lastError` value differs from `prev`'s, return `"forecast idle"` without a `put`. Otherwise `put(FORECAST_KEY, JSON.stringify(file), { httpMetadata: { contentType: "application/json; charset=utf-8" } })`.
 5. Log line: `"forecast idle"`, or `"forecast "` followed by one entry per changed or failed id, joined with `", "`: `"IDQ11295 new 05:10Z"` (the `HH:MMZ` of `issueUtc`) or `"IDQ11296 error: <message>"`.
 
-- [ ] **Step 1: Write the failing tests** (`job.test.ts`). Build a fake `FtpSource` whose `retrieve` serves the fixture files by path, with `TextEncoder`. Use an in-memory fake bucket with `get` returning `{ json: async () => JSON.parse(v) }` or null, and `put` recording calls.
+- [x] **Step 1: Write the failing tests** (`job.test.ts`). Build a fake `FtpSource` whose `retrieve` serves the fixture files by path, with `TextEncoder`. Use an in-memory fake bucket with `get` returning `{ json: async () => JSON.parse(v) }` or null, and `put` recording calls.
 
 ```ts
 it("first run downloads all three and writes one file", async () => {
@@ -248,10 +248,10 @@ it("shouldRunForecast", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `npx vitest run worker`. Expected: the new tests FAIL.
-- [ ] **Step 3: Implement** `runForecast` and, in `index.ts`, `ingestForecast(bucket)`. It opens `openBomFtp()`, calls `runForecast`, closes in `finally`, and turns any throw into `"forecast failed: <message>"`. In `scheduled`, the radars' `Promise.all` is followed by `ingestForecast` only when `shouldRunForecast(event.scheduledTime)`, and the lines are joined with `" | "`.
-- [ ] **Step 4: Run** `npx vitest run worker`. Expected: PASS, including the existing tests.
-- [ ] **Step 5: Commit** `git commit -m "Forecast: Worker job on the 10-minute cron"`
+- [x] **Step 2: Run** `npx vitest run worker`. Expected: the new tests FAIL.
+- [x] **Step 3: Implement** `runForecast` and, in `index.ts`, `ingestForecast(bucket)`. It opens `openBomFtp()`, calls `runForecast`, closes in `finally`, and turns any throw into `"forecast failed: <message>"`. In `scheduled`, the radars' `Promise.all` is followed by `ingestForecast` only when `shouldRunForecast(event.scheduledTime)`, and the lines are joined with `" | "`.
+- [x] **Step 4: Run** `npx vitest run worker`. Expected: PASS, including the existing tests.
+- [x] **Step 5: Commit** `git commit -m "Forecast: Worker job on the 10-minute cron"`
 
 ---
 
@@ -264,7 +264,7 @@ it("shouldRunForecast", () => {
 **Interfaces:**
 - Produces: `fetchForecast(): Promise<ForecastFile | null>` in `src/data/api.ts` (via `getJsonOr404`).
 
-- [ ] **Step 1: Write the failing tests** (in `api.test.ts`, using the existing `fakeBucket` helper and adding a `forecast/qld.json` key where needed)
+- [x] **Step 1: Write the failing tests** (in `api.test.ts`, using the existing `fakeBucket` helper and adding a `forecast/qld.json` key where needed)
 ```ts
 it("forecast: 404 before the first write", async () => {
   expect((await handleApi(new Request("https://x/api/forecast"), fakeBucket([]).bucket, NOW)).status).toBe(404);
@@ -280,11 +280,11 @@ it("forecast: extra path segments are 404", async () => {
   expect((await handleApi(new Request("https://x/api/forecast/x"), bucket, NOW)).status).toBe(404);
 });
 ```
-- [ ] **Step 2: Run** `npx vitest run worker/api.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement.** In `handleApi`, before the product check: `kind === "forecast"` with no further segments → `object(bucket, FORECAST_KEY, JSON_CT, "public, max-age=300")`. Then add `fetchForecast`.
-- [ ] **Step 4: Run** `npm test`. Expected: all PASS.
-- [ ] **Step 5: Commit** `git commit -m "Forecast: /api/forecast"`
-- [ ] **Step 6: Deploy and check live.** Run `npm run deploy`. Wait for a cron at minute %10 == 5 (`npx wrangler tail rain-radar` should show `… | forecast IDQ11295 new …`). Then run `curl -s https://<worker>/api/forecast | node -e "const f=JSON.parse(require('fs').readFileSync(0));console.log(Object.keys(f.precis).length, f.sources)"`. Expected: `113` and three recent `sentUtc`s with `lastError: null`. The next run at minute %10 == 5 logs `forecast idle`. From here on, `npm run dev` reads this file from the remote R2 bucket, so the UI tasks have real data.
+- [x] **Step 2: Run** `npx vitest run worker/api.test.ts`. Expected: FAIL.
+- [x] **Step 3: Implement.** In `handleApi`, before the product check: `kind === "forecast"` with no further segments → `object(bucket, FORECAST_KEY, JSON_CT, "public, max-age=300")`. Then add `fetchForecast`.
+- [x] **Step 4: Run** `npm test`. Expected: all PASS.
+- [x] **Step 5: Commit** `git commit -m "Forecast: /api/forecast"`
+- [x] **Step 6: Deploy and check live.** Run `npm run deploy`. Wait for a cron at minute %10 == 5 (`npx wrangler tail rain-radar` should show `… | forecast IDQ11295 new …`). Then run `curl -s https://<worker>/api/forecast | node -e "const f=JSON.parse(require('fs').readFileSync(0));console.log(Object.keys(f.precis).length, f.sources)"`. Expected: `113` and three recent `sentUtc`s with `lastError: null`. The next run at minute %10 == 5 logs `forecast idle`. From here on, `npm run dev` reads this file from the remote R2 bucket, so the UI tasks have real data.
 
 ---
 
@@ -303,9 +303,9 @@ it("forecast: extra path segments are 404", async () => {
   - `type TownChoice = { precis: { aac: string; name: string; km: number }; paragraph: { kind: "town"; aac: string; name: string; km: number } | { kind: "district"; aac: string; name: string } | null }`
   - `chooseTowns(p: LatLon, towns: ForecastTown[], file: ForecastFile): TownChoice | null`. The précis town is the nearest town present in `file.precis` (null if none). The paragraph is the nearest town present in `file.townText` if it's ≤ `TEXT_TOWN_MAX_KM` from `p`, otherwise `file.districtText[precisTown.district]`, or null if that's missing too.
 
-- [ ] **Step 1: Write the script** (`node scripts/build-forecast-towns.mjs <IDM00013.dbf> <IDQ11295.xml> <IDQ11296.xml> <out.json>`). It parses the dBase III file: the header record count is at byte 4 (uint32 LE), the header length at 8 (uint16), and the record length at 10 (uint16). Field descriptors are 32 bytes each, starting at 32 and ending at `0x0D` (name is 11 bytes, null-padded; length is at offset 16). Records start at the header length, each with a 1-byte deletion flag, decoded as latin1 and trimmed. Keep rows whose `AAC` appears as a `type="location"` area in either XML, as `{ aac: AAC, name: PT_NAME, lat: +LAT, lon: +LON, district: AAC_PW }`, sorted by `aac`, and write the JSON with no indentation.
-- [ ] **Step 2: Run** it with the fixture paths, writing `shared/forecastTowns.json`. Expected: 113 entries. `QLD_PT113` is Laidley at about −27.631, 152.394 with district `QLD_PW015`.
-- [ ] **Step 3: Write the failing tests** (`chooseTowns.test.ts` loads `shared/forecastTowns.json` and a `ForecastFile` built from the Task 1 parsers on the fixtures; `CALVERT = { lat: -27.67217111736596, lon: 152.49661614726207 }`)
+- [x] **Step 1: Write the script** (`node scripts/build-forecast-towns.mjs <IDM00013.dbf> <IDQ11295.xml> <IDQ11296.xml> <out.json>`). It parses the dBase III file: the header record count is at byte 4 (uint32 LE), the header length at 8 (uint16), and the record length at 10 (uint16). Field descriptors are 32 bytes each, starting at 32 and ending at `0x0D` (name is 11 bytes, null-padded; length is at offset 16). Records start at the header length, each with a 1-byte deletion flag, decoded as latin1 and trimmed. Keep rows whose `AAC` appears as a `type="location"` area in either XML, as `{ aac: AAC, name: PT_NAME, lat: +LAT, lon: +LON, district: AAC_PW }`, sorted by `aac`, and write the JSON with no indentation.
+- [x] **Step 2: Run** it with the fixture paths, writing `shared/forecastTowns.json`. Expected: 113 entries. `QLD_PT113` is Laidley at about −27.631, 152.394 with district `QLD_PW015`.
+- [x] **Step 3: Write the failing tests** (`chooseTowns.test.ts` loads `shared/forecastTowns.json` and a `ForecastFile` built from the Task 1 parsers on the fixtures; `CALVERT = { lat: -27.67217111736596, lon: 152.49661614726207 }`)
 ```ts
 it("Calvert: Laidley tiles, Ipswich paragraph", () => {
   const c = chooseTowns(CALVERT, towns, file)!;
@@ -332,8 +332,8 @@ it("empty précis → null", () => {                                            
 });
 ```
 In `location.test.ts`: `distanceKm(CALVERT, CALVERT)` is 0, and `nearestRadar` results are unchanged (the existing tests still pass).
-- [ ] **Step 4: Run** `npx vitest run src/forecast src/location`. Expected: FAIL, then implement, then PASS.
-- [ ] **Step 5: Commit** `git add scripts shared/forecastTowns.json src/forecast src/location && git commit -m "Forecast: town table and nearest-town choice"`
+- [x] **Step 4: Run** `npx vitest run src/forecast src/location`. Expected: FAIL, then implement, then PASS.
+- [x] **Step 5: Commit** `git add scripts shared/forecastTowns.json src/forecast src/location && git commit -m "Forecast: town table and nearest-town choice"`
 
 ---
 
@@ -357,7 +357,7 @@ In `location.test.ts`: `distanceKm(CALVERT, CALVERT)` is 0, and `nearestRadar` r
   - `issuedLabel(issueUtc: string): string` → `"issued 3:10 pm"`.
 - Produces (`fit.ts`): `TILE_H = 66`, `TILE_GAP = 4`, `fitTiles(availablePx: number, total: number): { shown: number; hidden: number }`. `fit = floor((availablePx + TILE_GAP) / (TILE_H + TILE_GAP))`. If `fit >= total`, show all; otherwise `shown = max(fit − 1, 0)` and `hidden = total − shown`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 ```ts
 expect(brisbaneDate(Date.UTC(2026, 11, 9, 13, 59))).toBe("2026-12-09");
 expect(brisbaneDate(Date.UTC(2026, 11, 9, 14, 0))).toBe("2026-12-10");
@@ -388,8 +388,8 @@ expect(fitTiles(66, 8)).toEqual({ shown: 0, hidden: 8 });
 expect(fitTiles(0, 8)).toEqual({ shown: 0, hidden: 8 });
 expect(fitTiles(300, 0)).toEqual({ shown: 0, hidden: 0 });
 ```
-- [ ] **Step 2: Run** `npx vitest run src/forecast`. Expected: FAIL, then implement, then PASS. Format weekday and date in UTC after shifting by +10 h, so the result doesn't depend on the test machine's time zone.
-- [ ] **Step 3: Commit** `git commit -m "Forecast: tile day model, labels, fit count"`
+- [x] **Step 2: Run** `npx vitest run src/forecast`. Expected: FAIL, then implement, then PASS. Format weekday and date in UTC after shifting by +10 h, so the result doesn't depend on the test machine's time zone.
+- [x] **Step 3: Commit** `git commit -m "Forecast: tile day model, labels, fit count"`
 
 ---
 
@@ -407,17 +407,17 @@ expect(fitTiles(300, 0)).toEqual({ shown: 0, hidden: 0 });
   - `ForecastColumn({ days, choice, issueUtc, bottomPx }: { days: TileDay[]; choice: TownChoice; issueUtc: string; bottomPx: number })`
   - `StatusBar` gains the prop `forecastTown: string | null`.
 
-- [ ] **Step 1: Icons.** Map codes to artwork: 1 sun; 2 moon; 3 sun and cloud; 4 cloud; 6 haze (sun with lines); 8 and 17 cloud with 2 drops; 9 wind lines; 10 fog lines; 11 cloud with 3 drops; 12 and 18 cloud with heavy drops; 13 dust (cloud with dots); 14 frost (snowflake on cloud); 15 snowflake; 16 cloud with amber bolt; 19 cyclone spiral; anything else a neutral cloud. Colours: sun `#fbbf24`, cloud `#e5e7eb`/`#9ca3af`, rain `#60a5fa`, bolt `#fbbf24` (as in `forecast-tiles-v2.html`). Before finalising, check the code list against BOM's icon documentation and note any differences in a comment.
-- [ ] **Step 2: Column.** Position it absolutely at `left: 12`, `top: calc(58px + env(safe-area-inset-top))`, `bottom: bottomPx + 8`. Measure its own height with a `ResizeObserver` → `fitTiles`. Tiles are `TILE_H` × 60 px with a `TILE_GAP` gap, `background: rgba(5,8,12,0.65)`, `border: 1px solid var(--control-border)`, `boxShadow: var(--control-shadow)`, and radius 10. Today's tile has a brighter border (`rgba(255,255,255,0.5)`). Contents: `dayLabel` (10 px, 600), the icon, `tempsLabel` (max 12 px bold, min dimmed), and `rainLabel` (9.5 px, `#7cc4ff`). When `hidden > 0`, the last slot is a button labelled `+{hidden} days ▸` (or `+1 day ▸`). Tapping it shows the hidden tiles as a second column at `left: 12 + 60 + 4`, and the button reads `◂ less`. A `pointerdown` outside the component's root, or Escape, closes the overflow (and the card from Task 8). The tiles get `onMouseDown={e => e.preventDefault()}`, as `MapButton` has, so Space keeps meaning play. Put the column in the stacking order below the bottom strip, so the open legend draws over the tiles (spec §6.6).
-- [ ] **Step 3: Wire up RadarScreen.** `const forecast = useForecast()`. Measure the bottom strip `div` with a `ResizeObserver`, giving `stripPx`. Then `choice = forecast && chooseTowns(location, forecastTowns, forecast)` and `days = choice ? forecastDays(forecast, choice, brisbaneDate(now)) : []`. Render the column when `days.length > 0`. Pass `forecastTown={choice?.precis.name ?? null}` to `StatusBar`, which appends ` · {town} forecast` to the first line and changes "Radar data ©" to "Data ©".
-- [ ] **Step 4: Check live** (`npm run dev`, Playwright MCP, phone viewport 390×844, then 390×600, then 844×390). Expected:
+- [x] **Step 1: Icons.** Map codes to artwork: 1 sun; 2 moon; 3 sun and cloud; 4 cloud; 6 haze (sun with lines); 8 and 17 cloud with 2 drops; 9 wind lines; 10 fog lines; 11 cloud with 3 drops; 12 and 18 cloud with heavy drops; 13 dust (cloud with dots); 14 frost (snowflake on cloud); 15 snowflake; 16 cloud with amber bolt; 19 cyclone spiral; anything else a neutral cloud. Colours: sun `#fbbf24`, cloud `#e5e7eb`/`#9ca3af`, rain `#60a5fa`, bolt `#fbbf24` (as in `forecast-tiles-v2.html`). Before finalising, check the code list against BOM's icon documentation and note any differences in a comment.
+- [x] **Step 2: Column.** Position it absolutely at `left: 12`, `top: calc(58px + env(safe-area-inset-top))`, `bottom: bottomPx + 8`. Measure its own height with a `ResizeObserver` → `fitTiles`. Tiles are `TILE_H` × 60 px with a `TILE_GAP` gap, `background: rgba(5,8,12,0.65)`, `border: 1px solid var(--control-border)`, `boxShadow: var(--control-shadow)`, and radius 10. Today's tile has a brighter border (`rgba(255,255,255,0.5)`). Contents: `dayLabel` (10 px, 600), the icon, `tempsLabel` (max 12 px bold, min dimmed), and `rainLabel` (9.5 px, `#7cc4ff`). When `hidden > 0`, the last slot is a button labelled `+{hidden} days ▸` (or `+1 day ▸`). Tapping it shows the hidden tiles as a second column at `left: 12 + 60 + 4`, and the button reads `◂ less`. A `pointerdown` outside the component's root, or Escape, closes the overflow (and the card from Task 8). The tiles get `onMouseDown={e => e.preventDefault()}`, as `MapButton` has, so Space keeps meaning play. Put the column in the stacking order below the bottom strip, so the open legend draws over the tiles (spec §6.6).
+- [x] **Step 3: Wire up RadarScreen.** `const forecast = useForecast()`. Measure the bottom strip `div` with a `ResizeObserver`, giving `stripPx`. Then `choice = forecast && chooseTowns(location, forecastTowns, forecast)` and `days = choice ? forecastDays(forecast, choice, brisbaneDate(now)) : []`. Render the column when `days.length > 0`. Pass `forecastTown={choice?.precis.name ?? null}` to `StatusBar`, which appends ` · {town} forecast` to the first line and changes "Radar data ©" to "Data ©".
+- [x] **Step 4: Check live** (`npm run dev`, Playwright MCP, phone viewport 390×844, then 390×600, then 844×390). Expected:
   - 844 tall: today plus 7 tiles and no button.
   - 600 tall: some tiles plus "+N days"; tapping it opens the second column, and tapping the map folds it.
   - Landscape: just the button.
   - Status line shows "· Laidley forecast" with the location at Calvert, and searching "Brisbane" switches the tiles to Brisbane with no reload.
   - Both light and dark map styles keep the icons readable.
   - `npm test` passes and `npx tsc --noEmit` is clean.
-- [ ] **Step 5: Commit** `git commit -m "Forecast: tile column on the radar screen"`
+- [x] **Step 5: Commit** `git commit -m "Forecast: tile column on the radar screen"`
 
 ---
 
@@ -431,7 +431,7 @@ expect(fitTiles(300, 0)).toEqual({ shown: 0, hidden: 0 });
 - Consumes: Task 6 labels.
 - Produces: `ForecastCard({ day, town, paragraphLabel, issueUtc, top, onClose })`
 
-- [ ] **Step 1: Implement.** Tapping a tile selects it (highlight border `#7cc4ff`) and opens the card at `left` = column right edge + 8, with `top` = the tile's top clamped so the card fits above `bottomPx`. Its `maxHeight` is the space available, with `overflowY: auto`. Contents in order:
+- [x] **Step 1: Implement.** Tapping a tile selects it (highlight border `#7cc4ff`) and opens the card at `left` = column right edge + 8, with `top` = the tile's top clamped so the card fits above `bottomPx`. Its `maxHeight` is the space available, with `overflowY: auto`. Contents in order:
   1. `{longDate} · {town}` (13 px, bold).
   2. The précis text (bold).
   3. `Max 33° · Min 21°`, with missing parts left out.
@@ -441,8 +441,8 @@ expect(fitTiles(300, 0)).toEqual({ shown: 0, hidden: 0 });
   7. Small print: `BOM · {issuedLabel(issueUtc)}`.
 
   Tapping another tile switches the card. ✕, a map tap, or Escape closes it. Width is about 220 px, in the same dark style as the tiles (`rgba(5,8,12,0.92)`).
-- [ ] **Step 2: Check live** (Playwright, 390×600, location Calvert). Tap Fri: the card reads "Friday 11 Dec · Laidley" and "Rain 0–1 mm · 30% chance" (or whatever the current issue says), then "IPSWICH FORECAST · 27 KM AWAY" and a paragraph. Today's card shows "Fire danger" and "UV". Search "Kingaroy": the card shows "WIDE BAY AND BURNETT DISTRICT" for the first 4 days and no paragraph block after that. Escape closes it. `npm test` and `npx tsc --noEmit` are clean.
-- [ ] **Step 3: Commit** `git commit -m "Forecast: detail card"`
+- [x] **Step 2: Check live** (Playwright, 390×600, location Calvert). Tap Fri: the card reads "Friday 11 Dec · Laidley" and "Rain 0–1 mm · 30% chance" (or whatever the current issue says), then "IPSWICH FORECAST · 27 KM AWAY" and a paragraph. Today's card shows "Fire danger" and "UV". Search "Kingaroy": the card shows "WIDE BAY AND BURNETT DISTRICT" for the first 4 days and no paragraph block after that. Escape closes it. `npm test` and `npx tsc --noEmit` are clean.
+- [x] **Step 3: Commit** `git commit -m "Forecast: detail card"`
 
 ---
 
@@ -451,7 +451,7 @@ expect(fitTiles(300, 0)).toEqual({ shown: 0, hidden: 0 });
 **Files:**
 - Modify: `docs/superpowers/specs/2026-10-27-rain-radar-design.md` (Worker section: the forecast job; API list: `/api/forecast`; the FTP-only rule covers forecasts), `docs/superpowers/specs/2026-11-03-movable-location-design.md` (§2 goal 4: one non-radar job, still no per-location work)
 
-- [ ] **Step 1: Edit both specs** as above, one or two lines each.
-- [ ] **Step 2: Deploy** `npm run deploy`. On a phone: the tiles appear for the saved location, rotating re-fits them, and the card opens and closes.
+- [x] **Step 1: Edit both specs** as above, one or two lines each.
+- [x] **Step 2: Deploy** `npm run deploy`. On a phone: the tiles appear for the saved location, rotating re-fits them, and the card opens and closes.
 - [ ] **Step 3: Next-morning check** (it can't be done the same day): after the ~03:10 Brisbane issue, `curl /api/forecast` and check whether Laidley's period 0 has `max`. Then after the ~15:10 issue, check that the Today tile still shows a max with `carried: true` in the JSON. Record the result in the main spec next to the §3 assumption.
-- [ ] **Step 4: Commit** `git commit -m "Forecast: docs"`
+- [x] **Step 4: Commit** `git commit -m "Forecast: docs"`

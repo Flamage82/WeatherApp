@@ -16,7 +16,7 @@ Brisbane is the default **(user)**. The user often finds Marburg less detailed a
 1. The location is either a one-shot device fix or a searched place, and **it's remembered between visits (user)**.
 2. The map pin, the tape (past and nowcast), and the rain hint all read rain at the current location.
 3. The radar is picked automatically by distance, and the user can override it by hand.
-4. The worker does no per-location work. `/api/series` and the ingest-time home sample are removed.
+4. The worker does no per-location work. `/api/series` and the ingest-time home sample are removed. (2026-12-09: the Worker gained one non-radar job, the forecast check (`2026-12-09-forecast-tiles-design.md`). It writes one file for all of Queensland, and the nearest town is picked on the phone, so this still holds.)
 5. The tape's long view (span > 3 h) still works, computed on the phone, with a loading indicator while it fills **(user)**. Downloaded frames are cached on the phone and **cleared out at 7 days (user)**.
 
 **Non-goals**

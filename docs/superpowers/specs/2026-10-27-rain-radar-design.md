@@ -72,8 +72,8 @@ The radar is the first project. A second screen with observations and a forecast
   | `#1414ff` | 2.5 | `#ffc800` | 20 | `#780000` | 200 |
   | `#00d8c3` | 4 | `#ff9600` | 35 | `#280000` | 360 |
 
-- **HTTPS isn't an option.** `www.bom.gov.au` returns 403 to non-browser clients. Getting around that would mean disguising requests as a browser, which the design rules out. BOM's HTTPS responses also carry no CORS headers, so the browser can't read their pixels. **FTP through a server-side fetcher is the only route (call, agreed with the user).**
-- **Licence:** BOM's default copyright terms allow personal, non-commercial use and forbid supplying the data to others. This app is for one person. Show the attribution "Radar data © Commonwealth of Australia, Bureau of Meteorology" on screen **(call)**.
+- **HTTPS isn't an option.** `www.bom.gov.au` returns 403 to non-browser clients. Getting around that would mean disguising requests as a browser, which the design rules out. BOM's HTTPS responses also carry no CORS headers, so the browser can't read their pixels. **FTP through a server-side fetcher is the only route (call, agreed with the user).** The same rule covers the 7-day forecast (`2026-12-09-forecast-tiles-design.md`): `/anon/gen/fwo/` over FTP, never `www.bom.gov.au` or `api.weather.bom.gov.au`.
+- **Licence:** BOM's default copyright terms allow personal, non-commercial use and forbid supplying the data to others. This app is for one person. Show the attribution "Radar data © Commonwealth of Australia, Bureau of Meteorology" on screen **(call)**. (Since the forecast tiles, it reads "Data © …", covering radar and forecast.)
 
 ### 4.2 Platform
 - **Cloudflare (user).** The user has an account.
@@ -103,6 +103,7 @@ BOM anonymous FTP ──(every min, cron)───► Cloudflare Worker ──�
 - **Frames are kept forever and never deleted (user).** About 8 KB per frame, so ~18 MB/day or ~6.5 GB/year across the 8 products. That's inside R2's 10 GB free storage for roughly 1.5 years, then a few cents a month. Only stamps older than 24 h are dropped, and only from the manifest, so it stays small. Older frames are found with an R2 `list` on the prefix `frames/{product}/{YYYYMMDD}` (§6.4), so no separate archive index is written.
 - **Volume:** 8 products × 288 frames/day ≈ 2,300 small writes/day, far inside free-tier limits.
 - **Caching:** frame PNGs never change, so they're served with long, immutable cache headers. Manifests use a short max-age (about 30 s).
+- **Forecast job (2026-12-09, `2026-12-09-forecast-tiles-design.md` §4):** at UTC minutes 5, 15, 25, …, after both radar ingests finish, one more FTP session reads the three Queensland forecast headers (`IDQ11295`, `IDQ11296`, `IDQ10606` `.amoc.xml`), downloads only a changed product, and rewrites `forecast/qld.json` (today's min/max carried forward from the previous issue). It never throws, so a forecast failure can't affect radar. `GET /api/forecast` serves that file (`max-age=300`; 404 before the first write).
 - **Health:** manifests are not stored; `/api/manifest` is built on request from an R2 list plus `state/{radar}.json` (`newest`, `lastOk`, `lastError` per product). Staleness in the app is judged from the newest frame's age, and `lastFetchOk` is the last time that product actually received frames.
 - **Plan (user, 2026-10-28): Workers Paid.** The free-plan CPU squeeze (Tasks 16, 17, 20) is over: each run lists once per radar, downloads every missing in-window frame (no caps), and stores each frame as it is (sampling rain at a place moved to the phone, `2026-11-03-movable-location-design.md` §10). A tiny `state/{radar}.json` still saves needless R2 work, and radar geometry is checked hourly.
 
