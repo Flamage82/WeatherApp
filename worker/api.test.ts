@@ -7,11 +7,12 @@ import { radarGlob, shouldRefreshMeta } from "./index";
 const NOW = Date.UTC(2026, 9, 27, 3, 0); // 2026-10-27 03:00 UTC
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
 
-function fakeBucket(keys: string[], pageSize = 1000) {
+function fakeBucket(keys: string[], pageSize = 1000, extra: [string, string][] = []) {
   const store = new Map<string, Uint8Array | string>([
     ["meta/IDR503.json", JSON.stringify({ fetchedAt: "x" })],
     ["frames/IDR503/202610270200.png", PNG],
     ...keys.map((k) => [k, PNG] as [string, Uint8Array]),
+    ...extra,
   ]);
   const get = vi.fn(async (key: string) => {
     const v = store.get(key);
@@ -39,6 +40,26 @@ function fakeBucket(keys: string[], pageSize = 1000) {
 const req = (path: string, method = "GET") => new Request(`https://x.test${path}`, { method });
 
 describe("handleApi", () => {
+  it("forecast: 404 before the first write", async () => {
+    expect((await handleApi(req("/api/forecast"), fakeBucket([]).bucket, NOW)).status).toBe(404);
+  });
+
+  it("forecast: serves the stored file with a 5 min cache", async () => {
+    const { bucket, get } = fakeBucket([], 1000, [["forecast/qld.json", '{"precis":{}}']]);
+    const res = await handleApi(req("/api/forecast"), bucket, NOW);
+    expect(res.status).toBe(200);
+    expect(get).toHaveBeenCalledWith("forecast/qld.json");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=300");
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(await res.json()).toEqual({ precis: {} });
+  });
+
+  it("forecast: extra path segments are 404", async () => {
+    const { bucket } = fakeBucket([], 1000, [["forecast/qld.json", "{}"]]);
+    expect((await handleApi(req("/api/forecast/x"), bucket, NOW)).status).toBe(404);
+    expect((await handleApi(req("/api/forecast/"), bucket, NOW)).status).toBe(404);
+  });
+
   it("builds the manifest from frame keys: last 24 h only, ascending, status from state", async () => {
     const { bucket, get } = fakeBucket([
       "frames/IDR503/202610260259.png", // 24 h + 1 min old: out

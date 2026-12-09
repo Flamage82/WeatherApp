@@ -1,4 +1,5 @@
 import { MANIFEST_SPAN_MS, PRODUCTS, RADARS, type ProductId } from "../shared/config";
+import { FORECAST_KEY } from "../shared/forecast";
 import { msToStamp, stampToMs } from "../shared/stamps";
 import type { Manifest } from "../shared/types";
 
@@ -93,6 +94,10 @@ export async function handleApi(req: Request, bucket: ApiBucket, nowMs: number):
   if (req.method !== "GET") return json({ error: "method not allowed" }, 405);
   const parts = new URL(req.url).pathname.split("/"); // ["", "api", kind, ...]
   const [, api, kind, product, arg, ...rest] = parts;
+  // The one route without a product: the combined Queensland forecast, rewritten by the cron a few times a day.
+  if (api === "api" && kind === "forecast") {
+    return product === undefined ? object(bucket, FORECAST_KEY, JSON_CT, "public, max-age=300") : notFound();
+  }
   if (api !== "api" || rest.length || !product || !isProduct(product)) return notFound();
 
   switch (kind) {

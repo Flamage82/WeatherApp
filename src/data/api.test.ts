@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchDay, fetchEarliest, fetchFrame, fetchManifest, fetchMeta } from "./api";
+import { fetchDay, fetchEarliest, fetchForecast, fetchFrame, fetchManifest, fetchMeta } from "./api";
 
 function stub(res: Response) {
   const f = vi.fn(async () => res);
@@ -10,6 +10,14 @@ function stub(res: Response) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("api client", () => {
+  it("fetchForecast returns the file, and null on 404", async () => {
+    const f = stub(Response.json({ precis: {} }));
+    expect(await fetchForecast()).toEqual({ precis: {} });
+    expect(f).toHaveBeenCalledWith("/api/forecast", expect.anything());
+    stub(new Response("nope", { status: 404 }));
+    expect(await fetchForecast()).toBeNull();
+  });
+
   it("fetchManifest hits the relative route and parses JSON", async () => {
     const m = { product: "IDR503", frames: ["202610270000"], lastFetchOk: null, lastError: null };
     const f = stub(Response.json(m));
