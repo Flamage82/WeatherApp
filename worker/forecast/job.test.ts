@@ -21,6 +21,11 @@ function headerFor(id: ForecastSourceId): string {
 }
 
 let amocOverride: Partial<Record<ForecastSourceId, string>>;
+/** BOM amends IDQ11295: the header and the full file both get a new sent time (same issue time). */
+function amendPrecis(sent: string) {
+  amocOverride.IDQ11295 = amoc.replace("05:10:08Z", sent);
+  full.IDQ11295 = precisXml.replace("<sent-time>2026-12-09T05:10:08Z", `<sent-time>2026-12-09T${sent}`);
+}
 let failPath: string | null;
 let store: Map<string, string>;
 const retrieve = vi.fn(async (path: string) => {
@@ -44,6 +49,7 @@ const stored = () => JSON.parse(store.get(FORECAST_KEY)!) as ForecastFile;
 
 beforeEach(() => {
   amocOverride = {};
+  Object.assign(full, { IDQ11295: precisXml, IDQ11296: townXml, IDQ10606: districtXml });
   failPath = null;
   store = new Map();
   retrieve.mockClear();
@@ -75,7 +81,7 @@ describe("runForecast", () => {
   it("an amended forecast (same issue time, new sent time) is downloaded", async () => {
     // Review Focus 4
     await runForecast({ ftp, bucket });
-    amocOverride.IDQ11295 = amoc.replace("05:10:08Z", "06:02:41Z");
+    amendPrecis("06:02:41Z");
     retrieve.mockClear();
     expect(await runForecast({ ftp, bucket })).toBe("forecast IDQ11295 new 05:10Z");
     expect(retrieve).toHaveBeenCalledWith("/anon/gen/fwo/IDQ11295.xml");
@@ -118,9 +124,56 @@ describe("runForecast", () => {
     const f = stored();
     f.precis.QLD_PT113!.days[0]!.max = 34;
     store.set(FORECAST_KEY, JSON.stringify(f));
-    amocOverride.IDQ11295 = amoc.replace("05:10:08Z", "06:02:41Z");
+    amendPrecis("06:02:41Z");
     await runForecast({ ftp, bucket });
     expect(stored().precis.QLD_PT113!.days[0]).toMatchObject({ max: 34, carried: true });
+  });
+
+  it("a header that runs ahead of its file: the file's own times are stored, so the next run fetches again", async () => {
+    // Review #1: BOM shows the new .amoc.xml before the new .xml has replaced the old one.
+    await runForecast({ ftp, bucket });
+    amocOverride.IDQ11295 = amoc.replace("05:10:08Z", "17:10:05Z");
+    await runForecast({ ftp, bucket });
+    expect(stored().sources.IDQ11295.sentUtc).toBe("2026-12-09T05:10:08Z");
+    retrieve.mockClear();
+    await runForecast({ ftp, bucket });
+    expect(retrieve).toHaveBeenCalledWith("/anon/gen/fwo/IDQ11295.xml");
+  });
+
+  it("a cut-off download is an error and keeps the old data", async () => {
+    await runForecast({ ftp, bucket });
+    amocOverride.IDQ11295 = amoc.replace("05:10:08Z", "06:02:41Z");
+    full.IDQ11295 = precisXml.slice(0, Math.floor(precisXml.length / 2));
+    try {
+      expect(await runForecast({ ftp, bucket })).toMatch(/^forecast IDQ11295 error: /);
+    } finally {
+      full.IDQ11295 = precisXml;
+    }
+    const f = stored();
+    expect(Object.keys(f.precis)).toHaveLength(113);
+    expect(f.sources.IDQ11295.sentUtc).toBe("2026-12-09T05:10:08Z");
+    expect(f.sources.IDQ11295.lastError).not.toBeNull();
+  });
+
+  it("a complete file with no areas is an error and keeps the old data", async () => {
+    await runForecast({ ftp, bucket });
+    amocOverride.IDQ10606 = amoc.replace("05:10:08Z", "06:02:41Z");
+    full.IDQ10606 = '<product><amoc><issue-time-utc>2026-12-09T06:00:00Z</issue-time-utc><sent-time>2026-12-09T06:02:41Z</sent-time></amoc><forecast></forecast></product>\n';
+    try {
+      expect(await runForecast({ ftp, bucket })).toMatch(/^forecast IDQ10606 error: /);
+    } finally {
+      full.IDQ10606 = districtXml;
+    }
+    expect(Object.keys(stored().districtText)).toHaveLength(15);
+  });
+
+  it("an R2 read failure stops the run instead of starting from nothing", async () => {
+    // Review #2: treating it as "no file" would re-download everything and drop today's carried max/min.
+    await runForecast({ ftp, bucket });
+    get.mockRejectedValueOnce(new Error("r2 down"));
+    put.mockClear();
+    await expect(runForecast({ ftp, bucket })).rejects.toThrow("r2 down");
+    expect(put).not.toHaveBeenCalled();
   });
 
   it("an unreadable stored file counts as none", async () => {

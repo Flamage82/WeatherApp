@@ -14,26 +14,37 @@ const dir = "/anon/gen/fwo";
 const dec = new TextDecoder();
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
+/**
+ * The stored file, or null when there is none or it isn't valid JSON. An R2 read error is thrown, not
+ * treated as "no file": starting from nothing would re-download everything and lose carried values.
+ */
 async function readStored(bucket: ForecastBucket): Promise<ForecastFile | null> {
+  const o = await bucket.get(FORECAST_KEY);
+  if (!o) return null;
   try {
-    const o = await bucket.get(FORECAST_KEY);
-    return o ? ((await o.json()) as ForecastFile) : null;
+    return (await o.json()) as ForecastFile;
   } catch {
     return null;
   }
 }
 
-/** Parse one product's full XML into its part of the file. */
-function parsePart(id: ForecastSourceId, xml: string, file: ForecastFile): void {
-  if (id === "IDQ11295") file.precis = parsePrecis(xml);
-  else if (id === "IDQ11296") file.townText = parseText(xml, "location");
-  else file.districtText = parseText(xml, "public-district");
+/**
+ * One product's full XML, checked and parsed, with its own issue and sent time. A file cut off mid-download,
+ * or one with no areas, throws, so the previous data stays.
+ */
+function parseProduct(id: ForecastSourceId, xml: string) {
+  if (!/<\/product>\s*$/.test(xml)) throw new Error(`${id}.xml incomplete`);
+  const times = parseAmoc(xml);
+  const part = id === "IDQ11295" ? parsePrecis(xml) : parseText(xml, id === "IDQ11296" ? "location" : "public-district");
+  if (Object.keys(part).length === 0) throw new Error(`${id}.xml has no areas`);
+  return { times, part };
 }
 
 /**
  * One forecast check. Reads each product's small `.amoc.xml` header and downloads the full XML only when
  * its sent-time differs from the stored one (a new issue or an amendment). A product that fails keeps its
- * previous data. Writes `forecast/qld.json` only when something changed. Returns the log line.
+ * previous data. Writes `forecast/qld.json` only when something changed. Returns the log line; throws only
+ * when the stored file can't be read (`ingestForecast` logs that).
  */
 export async function runForecast(deps: { ftp: FtpSource; bucket: ForecastBucket }): Promise<string> {
   const { ftp, bucket } = deps;
@@ -53,11 +64,20 @@ export async function runForecast(deps: { ftp: FtpSource; bucket: ForecastBucket
     try {
       const head = parseAmoc(dec.decode(await ftp.retrieve(`${dir}/${id}.amoc.xml`)));
       if (head.sentUtc !== before.sentUtc) {
-        parsePart(id, dec.decode(await ftp.retrieve(`${dir}/${id}.xml`)), file);
-        if (id === "IDQ11295") file.precis = carryForward(prev?.precis ?? null, file.precis);
-        file.sources[id] = { ...head, lastError: null };
-        changed = true;
-        entries.push(`${id} new ${head.issueUtc.slice(11, 16)}Z`);
+        // The times stored are the downloaded file's own, not the header's: if BOM shows a new header before
+        // the new file, the old file is stored under its own time and the next run fetches again.
+        const { times, part } = parseProduct(id, dec.decode(await ftp.retrieve(`${dir}/${id}.xml`)));
+        if (times.sentUtc !== before.sentUtc) {
+          if (id === "IDQ11295") file.precis = carryForward(prev?.precis ?? null, part as ForecastFile["precis"]);
+          else if (id === "IDQ11296") file.townText = part as ForecastFile["townText"];
+          else file.districtText = part as ForecastFile["districtText"];
+          file.sources[id] = { ...times, lastError: null };
+          changed = true;
+          entries.push(`${id} new ${times.issueUtc.slice(11, 16)}Z`);
+        } else if (before.lastError !== null) {
+          file.sources[id] = { ...before, lastError: null };
+          changed = true;
+        }
       } else if (before.lastError !== null) {
         file.sources[id] = { ...before, lastError: null };
         changed = true;
