@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 // MapLibre finds its worker relative to its own module URL, which Vite's dep pre-bundling moves;
 // point it at the (self-contained) worker file explicitly. Works in dev and in the build.
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { NOWCAST_MAX_MS } from "../../shared/config";
+import forecastTowns from "../../shared/forecastTowns.json";
 import { decodeFrame } from "../../shared/decodeFrame";
 import { Clock } from "../controls/Clock";
 import { Legend } from "../controls/Legend";
@@ -23,6 +24,10 @@ import type { RadarName } from "../data/chooseRadar";
 import { createFlowClient } from "../data/flowClient";
 import { sweepFrameCache } from "../data/frameCache";
 import { FrameStore } from "../data/frameStore";
+import { chooseTowns, type ForecastTown } from "../forecast/chooseTowns";
+import { brisbaneDate, forecastDays } from "../forecast/days";
+import { ForecastColumn } from "../forecast/ForecastColumn";
+import { useForecast } from "../forecast/useForecast";
 import type { Place } from "../location/geocode";
 import { locateOnce } from "../location/locate";
 import { BRISBANE, inCoverage, loadLocation, rememberDefault, saveLocation, type SavedLocation } from "../location/location";
@@ -163,6 +168,25 @@ export function RadarScreen() {
   const manual = useRef({ tape: false, lever: false });
   const [speed, setSpeedUi] = useState(0);
   const [now, setNow] = useState(clockNow);
+  // The forecast for the location (spec: forecast tiles §5): the nearest towns are picked here, in the
+  // browser, so moving the pin needs no request. The column stops just above the bottom strip, measured.
+  const forecast = useForecast();
+  const choice = useMemo(
+    () => (forecast ? chooseTowns(location, forecastTowns as ForecastTown[], forecast) : null),
+    [forecast, location.lat, location.lon],
+  );
+  const today = brisbaneDate(now);
+  const forecastTiles = useMemo(() => (forecast && choice ? forecastDays(forecast, choice, today) : []), [forecast, choice, today]);
+  const [strip, setStrip] = useState<HTMLDivElement | null>(null);
+  const [stripPx, setStripPx] = useState(0);
+  useEffect(() => {
+    if (!strip) return;
+    const measure = () => setStripPx(strip.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(strip);
+    return () => ro.disconnect();
+  }, [strip]);
 
   // Re-read the clock. A live view is redrawn at the new now; on coming back to the app, at once.
   useEffect(() => {
@@ -439,6 +463,10 @@ export function RadarScreen() {
           </svg>
         </MapButton>
       </div>
+      {/* Before the bottom strip, so the open legend draws over the tiles. */}
+      {forecast && choice && forecastTiles.length > 0 && (
+        <ForecastColumn days={forecastTiles} choice={choice} issueUtc={forecast.sources.IDQ11295.issueUtc} bottomPx={stripPx} />
+      )}
       {searching && <SearchBox near={location} onPick={pickPlace} onClose={() => setSearching(false)} />}
       <Toast message={toast} />
       {store && ui && (
@@ -458,6 +486,7 @@ export function RadarScreen() {
       </div>
       {store && ui && (
         <div
+          ref={setStrip}
           style={{
             position: "absolute", left: 0, right: 0, bottom: 0,
             padding: "24px 8px calc(6px + env(safe-area-inset-bottom))",
@@ -484,7 +513,10 @@ export function RadarScreen() {
                 <RadarSwitch radar={ui.radar} onPick={(r) => applyLocation({ ...location, radarOverride: r }, false)} />
               </div>
             </div>
-            <StatusBar status={ui.status} radar={ui.radar} fallback={ui.fallback} newestMs={ui.newestMs} now={now} />
+            <StatusBar
+              status={ui.status} radar={ui.radar} fallback={ui.fallback} newestMs={ui.newestMs} now={now}
+              forecastTown={forecastTiles.length > 0 ? (choice?.precis.name ?? null) : null}
+            />
           </div>
         </div>
       )}
