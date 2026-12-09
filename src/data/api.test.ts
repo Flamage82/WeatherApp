@@ -10,12 +10,34 @@ function stub(res: Response) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("api client", () => {
+  const src = { sentUtc: "2026-12-09T19:06:08Z", issueUtc: "2026-12-09T19:06:08Z", lastError: null };
+  const okFile = {
+    sources: { IDQ11295: src, IDQ11296: src, IDQ10606: src },
+    precis: { QLD_PT113: { name: "Laidley", days: [] } },
+    townText: {},
+    districtText: {},
+  };
+
   it("fetchForecast returns the file, and null on 404", async () => {
-    const f = stub(Response.json({ precis: {} }));
-    expect(await fetchForecast()).toEqual({ precis: {} });
+    const f = stub(Response.json(okFile));
+    expect(await fetchForecast()).toEqual(okFile);
     expect(f).toHaveBeenCalledWith("/api/forecast", expect.anything());
     stub(new Response("nope", { status: 404 }));
     expect(await fetchForecast()).toBeNull();
+  });
+
+  it("fetchForecast rejects a file the screen can't read, so the last good one stays", async () => {
+    for (const bad of [
+      { precis: {} },
+      { ...okFile, sources: {} },
+      { ...okFile, townText: null },
+      { ...okFile, precis: { QLD_PT113: { name: "Laidley" } } },
+      { ...okFile, districtText: { QLD_PW015: { name: "Southeast Coast", days: {} } } },
+      [],
+    ]) {
+      stub(Response.json(bad));
+      await expect(fetchForecast(), JSON.stringify(bad)).rejects.toThrow(/forecast/);
+    }
   });
 
   it("fetchManifest hits the relative route and parses JSON", async () => {
