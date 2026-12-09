@@ -15,10 +15,15 @@ function offsetKm(from: LatLon, p: LatLon): [number, number] {
   return [(p.lon - from.lon) * 111.32 * Math.cos((from.lat * Math.PI) / 180), (p.lat - from.lat) * 110.57];
 }
 
+/** Straight-line distance in km (equirectangular; fine at the few-hundred-km scale this app works at). */
+export function distanceKm(a: LatLon, b: LatLon): number {
+  return Math.hypot(...offsetKm(a, b));
+}
+
 const RADAR_NAMES = Object.keys(RADARS) as RadarName[];
 
 export function nearestRadar(p: LatLon): RadarName {
-  const dist = (r: RadarName) => Math.hypot(...offsetKm(RADARS[r].centre, p));
+  const dist = (r: RadarName) => distanceKm(RADARS[r].centre, p);
   return RADAR_NAMES.reduce((best, r) => (dist(r) < dist(best) ? r : best));
 }
 

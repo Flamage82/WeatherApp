@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { BRISBANE, inCoverage, loadLocation, nearestRadar, rememberDefault, saveLocation } from "./location";
+import { BRISBANE, distanceKm, inCoverage, loadLocation, nearestRadar, rememberDefault, saveLocation } from "./location";
 
 const CALVERT = { lat: -27.67217111736596, lon: 152.49661614726207 };
 
 const reading = (value: string | null) => ({ getItem: () => value });
+
+describe("distanceKm", () => {
+  it("is 0 to itself and symmetric-ish over short hops", () => {
+    expect(distanceKm(CALVERT, CALVERT)).toBe(0);
+    expect(distanceKm(BRISBANE, CALVERT)).toBeCloseTo(distanceKm(CALVERT, BRISBANE), 0);
+    expect(distanceKm(BRISBANE, CALVERT)).toBeGreaterThan(50);
+    expect(distanceKm(BRISBANE, CALVERT)).toBeLessThan(60);
+  });
+});
 
 describe("nearestRadar", () => {
   it("picks Stapylton for Brisbane and Marburg for Calvert", () => {
